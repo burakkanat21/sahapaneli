@@ -1878,6 +1878,444 @@
 
     }
 
+  
+    /* ==================== RTÜK / BTK ENTEGRE ALT BAŞLIK (V16) ==================== */
+    .im-main-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+    .im-main-tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 9px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+    .im-main-tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+    }
+    #btk-root {
+      --bg: var(--bg-app);
+      --card: var(--bg-surface);
+      --line: var(--border);
+      --line-strong: var(--border-strong);
+      --ink: var(--text-primary);
+      --muted: var(--text-muted);
+      --pri: var(--primary);
+      --pri-2: var(--primary-hover);
+      --pri-soft: var(--primary-container);
+      --acc: #0d9488;
+      --acc-soft: #ccfbf1;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      color: var(--text-primary);
+      font-family: inherit;
+    }
+    body.dark-mode #btk-root {
+      --pri-soft: rgba(59, 130, 246, 0.18);
+      --acc-soft: rgba(20, 184, 166, 0.18);
+      --warn-soft: rgba(245, 158, 11, 0.16);
+      --danger-soft: rgba(239, 68, 68, 0.16);
+    }
+    #btk-root *, #btk-root *::before, #btk-root *::after { box-sizing: border-box; }
+    #btk-root .topbar {
+      position: static;
+      background: linear-gradient(135deg, #153e75 0%, #0f172a 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+    }
+    #btk-root .topbar-inner { max-width: 100%; margin: 0; padding: 0; }
+    #btk-root .brand { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    #btk-root .brand-left { display: flex; align-items: center; gap: 10px; }
+    #btk-root .brand-badge {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 13px; letter-spacing: 0.4px;
+    }
+    #btk-root .brand h1 { margin: 0; font-size: 15.5px; font-weight: 800; color: #fff; line-height: 1.2; }
+    #btk-root .brand p { margin: 2px 0 0; font-size: 11.5px; color: rgba(255,255,255,0.82); }
+    #btk-root .count-pill {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    #btk-root .tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    #btk-root .res-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 6px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 11px;
+      margin: 10px 0;
+    }
+    #btk-root .res-tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 8px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    #btk-root .res-tab-btn.active {
+      background: var(--bg-surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+    }
+    body.dark-mode #btk-root .res-tab-btn.active {
+      color: #60a5fa;
+    }
+    #btk-root .tab-btn {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.92);
+      padding: 7px 6px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    #btk-root .tab-btn.active {
+      background: #fff;
+      color: #153e75;
+      border-color: #fff;
+    }
+    #btk-root .container { max-width: 100%; margin: 0; padding: 0; }
+    #btk-root .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    #btk-root .card-title {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    #btk-root .sub { font-size: 12px; color: var(--text-muted); margin: 0 0 10px; line-height: 1.45; }
+    #btk-root .note-box {
+      background: var(--pri-soft);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12px;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+    #btk-root .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    #btk-root .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 640px) {
+      #btk-root .grid-2, #btk-root .grid-3 { grid-template-columns: 1fr; }
+    }
+    #btk-root label.field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+      margin-top: 6px;
+    }
+    #btk-root input[type="text"],
+    #btk-root input[type="number"],
+    #btk-root select,
+    #btk-root textarea {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+    }
+    #btk-root input:focus, #btk-root select:focus, #btk-root textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(21, 62, 117, 0.14);
+    }
+    #btk-root textarea { min-height: 90px; resize: vertical; }
+    #btk-root .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    #btk-root .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+    #btk-root .btn:active { transform: scale(0.98); }
+    #btk-root .btn-primary { background: var(--primary); color: #fff; }
+    #btk-root .btn-accent { background: #0d9488; color: #fff; }
+    #btk-root .btn-outline {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+    #btk-root .btn-danger-soft {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: rgba(185, 28, 28, 0.2);
+    }
+    #btk-root .btn-sm { padding: 6px 10px; font-size: 11.5px; border-radius: 8px; }
+    #btk-root .check-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    #btk-root .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-2);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+    #btk-root .check-pill input { width: auto; margin: 0; accent-color: var(--primary); }
+    #btk-root .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 10px;
+      background: var(--bg-surface);
+    }
+    #btk-root table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    #btk-root thead th {
+      background: var(--bg-surface-2);
+      color: var(--text-secondary);
+      font-weight: 800;
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    #btk-root tbody td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-primary);
+      vertical-align: middle;
+    }
+    #btk-root .freq-badge {
+      display: inline-block;
+      background: var(--pri-soft);
+      color: var(--text-primary);
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    #btk-root .type-badge {
+      display: inline-block;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    #btk-root .station-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px 7px;
+      font-size: 11.5px;
+      margin: 2px 3px 2px 0;
+    }
+    #btk-root .station-chip.heard {
+      background: var(--acc-soft);
+      border-color: rgba(13, 148, 136, 0.45);
+      font-weight: 700;
+    }
+    #btk-root .station-chip.suspect {
+      background: var(--warn-soft);
+      border-color: rgba(180, 83, 9, 0.45);
+      font-weight: 700;
+    }
+    #btk-root .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+    @media (max-width: 640px) { #btk-root .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    #btk-root .kpi {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    #btk-root .kpi .val { font-size: 20px; font-weight: 900; color: var(--primary); line-height: 1.1; }
+    body.dark-mode #btk-root .kpi .val { color: #60a5fa; }
+    #btk-root .kpi .lbl { font-size: 11px; color: var(--text-muted); margin-top: 3px; font-weight: 700; }
+    #btk-root .pinpoint-card {
+      border: 2px solid #0d9488;
+      background: var(--acc-soft);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    #btk-root .pinpoint-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--text-primary);
+      margin: 0 0 6px;
+    }
+    #btk-root .pinpoint-hit {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-top: 8px;
+    }
+    #btk-root .pinpoint-freq {
+      font-size: 15px;
+      font-weight: 900;
+      color: #0d9488;
+    }
+    #btk-root .suspect-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    #btk-root .suspect-item {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+    }
+    #btk-root .suspect-bar-wrap {
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+    #btk-root .suspect-bar { height: 100%; background: var(--primary); border-radius: 999px; }
+    #btk-root .empty-state {
+      text-align: center;
+      padding: 18px 12px;
+      color: var(--text-muted);
+      font-size: 12.5px;
+    }
+    
+    #btk-root .pinpoint-hit.is-exact {
+      border-left: 5px solid #dc2626;
+      background: rgba(220, 38, 38, 0.08);
+    }
+    #btk-root .pinpoint-hit.is-suspect {
+      border-left: 5px solid #d97706;
+      background: rgba(245, 158, 11, 0.11);
+    }
+    body.dark-mode #btk-root .pinpoint-hit.is-exact {
+      background: rgba(239, 68, 68, 0.16);
+    }
+    body.dark-mode #btk-root .pinpoint-hit.is-suspect {
+      background: rgba(245, 158, 11, 0.16);
+    }
+    #btk-root .badge-exact {
+      display: inline-block;
+      background: #dc2626;
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    #btk-root .badge-suspect {
+      display: inline-block;
+      background: #d97706;
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    #btk-root details.btk-details-toggle {
+      margin-top: 10px;
+      border: 1px dashed var(--border-strong);
+      border-radius: 12px;
+      padding: 9px 12px;
+      background: var(--bg-surface-2);
+    }
+    #btk-root details.btk-details-toggle > summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--text-primary);
+      list-style: none;
+    }
+    #btk-root details.btk-details-toggle > summary::-webkit-details-marker { display: none; }
+    #btk-root details.btk-details-toggle > summary::after {
+      content: " ▾";
+      float: right;
+      color: var(--text-muted);
+    }
+    #btk-root details.btk-details-toggle[open] > summary::after { content: " ▴"; }
+    #btk-root .pinpoint-legend {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      font-weight: 700;
+      margin: 4px 0 8px;
+      color: var(--text-secondary);
+    }
+    /* ==================== /RTÜK / BTK ==================== */
+
   </style>
 
   <script>
@@ -6063,6 +6501,12 @@
       <!-- ==================== SAYFA 8: IM ANALİZİ ==================== -->
 
       <section id="view-im" class="page-view">
+        <div class="im-main-tabs" role="tablist" aria-label="İntermodülasyon Modları">
+          <button type="button" class="im-main-tab-btn active" id="imMainTabClassic" onclick="window.switchImMainTab('classic')">1-2-3. Derece (Klasik)</button>
+          <button type="button" class="im-main-tab-btn" id="imMainTabRtuk" onclick="window.switchImMainTab('rtuk')">BTK İntermodülasyon Analiz</button>
+        </div>
+
+        <div id="im-tab-classic">
 
         <div class="card">
 
@@ -6136,6 +6580,256 @@
 
         </div>
 
+      </div>
+
+        <div id="im-tab-rtuk" style="display:none;">
+          <div id="btk-root">
+<header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-left">
+          <div class="brand-badge">BTK</div>
+          <div>
+            <h1>BTK İntermodülasyon Analiz</h1>
+            <p>RTV kaynaklı parazit & şüpheli kanal bulucu</p>
+          </div>
+        </div>
+        <div class="count-pill" id="headerCountPill">0 / 0 seçili</div>
+      </div>
+      <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;font-size:11px;color:rgba(255,255,255,0.88);">
+        <span style="background:rgba(255,255,255,0.14);padding:3px 8px;border-radius:999px;">① İl/İlçe seç &amp; Getir</span>
+        <span style="background:rgba(255,255,255,0.14);padding:3px 8px;border-radius:999px;">② Analizi Başlat</span>
+        <span style="background:rgba(255,255,255,0.14);padding:3px 8px;border-radius:999px;">🔴 Kesin &nbsp; 🟡 Şüpheli</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. Canlı RTÜK İl/İlçe Seçimi -->
+    <!-- Live RTÜK 81 İl / İlçe Card -->
+      <div class="card" style="border: 1.5px solid #0284c7;">
+        <div class="card-title" style="color:#0369a1;">
+          <span>🇹🇷 Canlı RTÜK — 81 İl ve Tüm İlçeler</span>
+          <span class="type-badge" id="rtukStatusBadge" style="background:#e0f2fe; color:#0369a1;">Bağlanıyor...</span>
+        </div>
+        <div class="grid-3" style="align-items:end; margin-bottom:10px;">
+          <div>
+            <label class="field-label" for="rtukCitySelect">İl (81 İl)</label>
+            <select id="rtukCitySelect">
+              <option value="">Yükleniyor...</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="rtukDistrictSelect">İlçe</label>
+            <select id="rtukDistrictSelect">
+              <option value="">Önce il seçin</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="rtukTypeSelect">Yayın Türü</label>
+            <select id="rtukTypeSelect">
+              <option value="FM">FM Radyo</option>
+              <option value="TV-G">TV Görüntü</option>
+              <option value="TV-Ses">TV Ses</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btnRtukReplace">RTÜK'ten Getir</button>
+          <button type="button" class="btn btn-outline" id="btnRtukFetch">+ Mevcut Listeye Ekle</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnRtukReloadCities">İlleri Yenile</button>
+          <button type="button" class="btn btn-danger-soft btn-sm" id="btnRtukClearList">🗑️ Listeyi Sil</button>
+        </div>
+      </div>
+
+    <!-- 2. Analiz Parametreleri & Hemen Altında Renkli Direkt Sonuçlar -->
+    <div id="btk-calc-anchor"></div>
+    <div class="card">
+        <div class="card-title">
+          <span>Analiz Parametreleri</span>
+          <span class="sub" style="margin:0;" id="calcActiveCount">0 seçili kaynak</span>
+        </div>
+
+        <div class="grid-3" style="align-items:end;">
+          <div>
+            <label class="field-label" for="targetFreq">Etkilenen Frekans (MHz)</label>
+            <input type="text" id="targetFreq" value="114.30" placeholder="Örn: 114.30" inputmode="decimal" />
+          </div>
+          <div>
+            <label class="field-label" for="thresholdFreq">Yakınlık Eşik Değeri (MHz)</label>
+            <input type="text" id="thresholdFreq" value="0.1" placeholder="Örn: 0.1" inputmode="decimal" />
+          </div>
+          <div>
+            <button type="button" class="btn btn-primary btn-block" id="btnAnalyze">Analizi Başlat</button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:10px; padding-top:10px; border-top:1px dashed #e2e8f0;">
+          <div>
+            <label class="field-label" for="heardFreq1">1. Sesi Duyulan Frekans (MHz) <span style="font-weight:400; color:#64748b;">(İsteğe bağlı)</span></label>
+            <input type="text" id="heardFreq1" placeholder="Örn: 96.30" inputmode="decimal" />
+          </div>
+          <div>
+            <label class="field-label" for="heardFreq2">2. Sesi Duyulan Frekans (MHz) <span style="font-weight:400; color:#64748b;">(İsteğe bağlı)</span></label>
+            <input type="text" id="heardFreq2" placeholder="Örn: 105.30" inputmode="decimal" />
+          </div>
+        </div>
+
+        <div style="margin-top:11px;">
+          <label class="field-label">Hesaplanacak İntermodülasyon Grupları</label>
+          <div class="check-group">
+            <label class="check-pill"><input type="checkbox" id="chkSingle" /> Tekli (Harmonik: 2f, 3f)</label>
+            <label class="check-pill"><input type="checkbox" id="chkTwo" checked /> İkili (2f₁−f₂, f₁+f₂, 3f₁−2f₂)</label>
+            <label class="check-pill"><input type="checkbox" id="chkThree" checked /> Üçlü (f₁+f₂−f₃)</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nokta Atışı Şüpheli Kartı (Her zaman kısa ve net) -->
+      <div class="pinpoint-card" id="pinpointCard" style="display:none;">
+        <div class="pinpoint-title" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <span>🎯 Nokta Atışı Sonuç</span>
+          <button type="button" class="btn btn-outline btn-sm" onclick="window.transferBtkToNote()" style="padding:4px 9px;font-size:11px;">📋 Saha Notuna Aktar</button>
+        </div>
+        <div id="pinpointBody"></div>
+      </div>
+
+      <!-- Kompakt Özet / Detay Sekmeleri -->
+      <div class="res-tabs" id="btkResultTabs" style="display:none;">
+        <button type="button" class="res-tab-btn active" id="btkResTabSummary" onclick="window.switchBtkResultTab('summary')">🎯 Özet</button>
+        <button type="button" class="res-tab-btn" id="btkResTabDetails" onclick="window.switchBtkResultTab('details')">📋 Hesaplama Detayları (<span id="btkResCountBadge">0</span>)</button>
+      </div>
+
+      <!-- Sekme 1: Kısa Özet (KPI) -->
+      <div id="btkResSummaryPane">
+        <div class="kpi-grid" id="kpiGrid" style="display:none;">
+          <div class="kpi" style="padding:8px 6px;"><div class="val" style="font-size:18px;" id="kpiTotal">0</div><div class="lbl">Toplam</div></div>
+          <div class="kpi" style="padding:8px 6px;"><div class="val" style="font-size:18px;" id="kpiTwo">0</div><div class="lbl">İkili</div></div>
+          <div class="kpi" style="padding:8px 6px;"><div class="val" style="font-size:18px;" id="kpiThree">0</div><div class="lbl">Üçlü</div></div>
+          <div class="kpi" style="padding:8px 6px;"><div class="val" style="font-size:18px;" id="kpiSingle">0</div><div class="lbl">Tekli</div></div>
+        </div>
+        <div id="btkInitialHint" class="empty-state" style="padding:14px 8px;">Etkilenen frekansı girip <strong>Analizi Başlat</strong> butonuna basın. Detaylı hesaplamalar yalnızca <strong>Hesaplama Detayları</strong> sekmesine tıklarsanız açılır.</div>
+      </div>
+
+      <!-- Sekme 2: Detaylar (Varsayılan KAPALI — tıklayınca açılır) -->
+      <div id="btkResDetailsPane" style="display:none;">
+        <!-- Heard Channel Filter & Suspects -->
+        <div class="card" id="suspectCard" style="display:none;">
+          <div class="card-title">
+            <span>Duyulan Kanalı Seç & Şüpheliyi Ayıkla</span>
+            <button type="button" class="btn btn-outline btn-sm" id="btnCopyResults">Sonuçları Kopyala</button>
+          </div>
+          <p class="sub">Şikayet frekansının altında <strong>duyduğunuz radyo kanalını</strong> seçin; o kanalın etkileşime girdiği <strong>şüpheli kanallar</strong> öne çıkarılır.</p>
+          <div class="grid-2" style="align-items:end;">
+            <div>
+              <label class="field-label" for="heardSelect">Duyulan RTV Kanalı</label>
+              <select id="heardSelect">
+                <option value="">— Tümü (Filtre yok) —</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="groupFilter">Grup Filtresi</label>
+              <select id="groupFilter">
+                <option value="all">Tüm Gruplar</option>
+                <option value="2">Yalnızca İkili</option>
+                <option value="3">Yalnızca Üçlü</option>
+                <option value="1">Yalnızca Tekli</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="suspectSummary" style="margin-top:10px; display:none;">
+            <div style="font-size:12px; font-weight:700; color:#991b1b; margin-bottom:4px;">En Olası Şüpheli Kanallar (Duyulan kanal ile birlikte geçenler)</div>
+            <div class="suspect-list" id="suspectList"></div>
+          </div>
+        </div>
+
+        <!-- Results Table -->
+        <div class="card">
+          <div class="card-title">
+            <span>Tüm Hesaplamalar</span>
+            <span class="sub" style="margin:0;" id="resultSubtitle">Henüz analiz yapılmadı</span>
+          </div>
+          <div id="resultsContainer">
+            <div class="empty-state">Etkilenen frekansı ve eşik değerini girip <strong>Analizi Başlat</strong> butonuna tıklayın.</div>
+          </div>
+        </div>
+      </div>
+
+    <!-- 3. Otomatik Seçilen Frekanslar (Listeyi İstersen Aşağıda Gör / Düzenle) -->
+    <div id="btk-list-anchor" style="margin-top:12px;">
+      <!-- RTV List -->
+      <div class="card">
+        <div class="card-title">
+          <span>RTV Frekans Listesi</span>
+          <span class="sub" style="margin:0;" id="rtvSummaryText">0 istasyon</span>
+        </div>
+
+        <div class="btn-row" style="margin-bottom:10px; justify-content:space-between;">
+          <div class="btn-row">
+            <button type="button" class="btn btn-outline btn-sm" id="btnSelectAll">Tümünü İşaretle</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnSelectNone">İşaretleri Kaldır</button>
+            <button type="button" class="btn btn-danger-soft btn-sm" id="btnClearList">Listeyi Temizle</button>
+          </div>
+          <div style="min-width:190px; flex:0 1 240px;">
+            <input type="text" id="filterInput" placeholder="Listede ara..." />
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:40px;"><input type="checkbox" id="chkMaster" aria-label="Tümünü seç" /></th>
+                <th>İstasyon Adı</th>
+                <th style="width:110px;">Frekans</th>
+                <th style="width:110px;">İlçe</th>
+                <th style="width:56px;">Sil</th>
+              </tr>
+            </thead>
+            <tbody id="rtvTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="btn-row" style="margin-top:12px; justify-content:flex-end;">
+          <button type="button" class="btn btn-primary" id="btnGoCalc">Hesaplama Sekmesine Geç →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Manuel / Toplu Ekleme (Varsayılan Kapalı) -->
+    <details class="btk-details-toggle">
+        <summary>➕ Manuel / Toplu Frekans Ekle (İsteğe Bağlı)</summary>
+        <div style="margin-top:8px;">
+          <!-- Manual & Paste Add -->
+      <div class="card">
+        <div class="card-title">Manuel Ekle / RTÜK Tablosu Yapıştır / CSV</div>
+        <div class="grid-3" style="align-items:end; margin-bottom:10px;">
+          <div>
+            <label class="field-label" for="manualName">Radyo / İstasyon Adı</label>
+            <input type="text" id="manualName" placeholder="Örn: TRT FM" />
+          </div>
+          <div>
+            <label class="field-label" for="manualFreq">Frekans (MHz)</label>
+            <input type="text" id="manualFreq" placeholder="Örn: 91.2" inputmode="decimal" />
+          </div>
+          <div>
+            <button type="button" class="btn btn-accent btn-block" id="btnAddManual">+ Listeye Ekle</button>
+          </div>
+        </div>
+
+        <label class="field-label" for="pasteBox">Toplu Yapıştır (Her satıra bir istasyon: <code>TRT FM 91.2</code> veya RTÜK tablo satırları)</label>
+        <textarea id="pasteBox" placeholder="Örnek:&#10;TRT FM 91.2&#10;Radyo 1; 93.6&#10;Kafa Radyo&#9;92.2"></textarea>
+        <div class="btn-row" style="margin-top:8px;">
+          <button type="button" class="btn btn-outline btn-sm" id="btnParsePaste">Metinden Ekle</button>
+          <label class="btn btn-outline btn-sm" for="csvInput" style="cursor:pointer;">CSV / TXT Dosyası Yükle</label>
+          <input type="file" id="csvInput" accept=".csv,.txt" style="display:none;" />
+        </div>
+      </div>
+        </div>
+      </details>
+  </main></div>
+        </div>
       </section>
 
 
@@ -7197,6 +7891,963 @@
         window.location.replace(url.toString());
       }, 600);
     };
+  </script>
+
+  <script>
+    window.switchImMainTab = function (tab) {
+      var classicBtn = document.getElementById("imMainTabClassic");
+      var rtukBtn = document.getElementById("imMainTabRtuk");
+      var classicDiv = document.getElementById("im-tab-classic");
+      var rtukDiv = document.getElementById("im-tab-rtuk");
+      if (!classicDiv || !rtukDiv) return;
+      var isRtuk = tab === "rtuk";
+      classicDiv.style.display = isRtuk ? "none" : "block";
+      rtukDiv.style.display = isRtuk ? "block" : "none";
+      if (classicBtn) classicBtn.classList.toggle("active", !isRtuk);
+      if (rtukBtn) rtukBtn.classList.toggle("active", isRtuk);
+      if (isRtuk && typeof window.btkEnsureCitiesLoaded === "function") {
+        window.btkEnsureCitiesLoaded();
+      }
+    };
+  </script>
+  <script>
+(function () {
+      "use strict";
+
+      let nextId = 1;
+      let stations = [];
+      let allMatches = [];
+      let toastTimer = null;
+
+      // DOM helpers
+      const $ = (id) => document.getElementById(id);
+
+      function showToast(msg) {
+        if (typeof window.showToast === "function") {
+          window.showToast(msg);
+        }
+      }
+
+      function parseNum(str) {
+        if (typeof str !== "string") return NaN;
+        return parseFloat(str.trim().replace(",", "."));
+      }
+
+      function stationKey(s) {
+        return s.name + " (" + s.freq.toFixed(1) + ")";
+      }
+
+      function addStation(name, freq, district, checked = true) {
+        const cleanName = (name || "").trim();
+        const f = Number(freq);
+        if (!cleanName || !Number.isFinite(f) || f <= 0) return false;
+        const exists = stations.some(
+          (s) => Math.abs(s.freq - f) < 0.001 && s.name.toLowerCase() === cleanName.toLowerCase()
+        );
+        if (exists) return false;
+        stations.push({
+          id: nextId++,
+          name: cleanName,
+          freq: Math.round(f * 1000) / 1000,
+          district: (district || "Manuel").trim(),
+          checked
+        });
+        return true;
+      }
+
+      function updateCounts() {
+        const total = stations.length;
+        const selected = stations.filter((s) => s.checked).length;
+        $("headerCountPill").textContent = selected + " / " + total + " seçili";
+        $("rtvSummaryText").textContent = total + " istasyon (" + selected + " işaretli)";
+        $("calcActiveCount").textContent = selected + " seçili kaynak";
+        $("chkMaster").checked = total > 0 && selected === total;
+        $("chkMaster").indeterminate = selected > 0 && selected < total;
+      }
+
+      function renderStations() {
+        const tbody = $("rtvTableBody");
+        const q = $("filterInput").value.trim().toLowerCase();
+        const filtered = stations
+          .filter((s) => {
+            if (!q) return true;
+            return (
+              s.name.toLowerCase().includes(q) ||
+              String(s.freq).includes(q) ||
+              s.district.toLowerCase().includes(q)
+            );
+          })
+          .sort((a, b) => a.freq - b.freq);
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" class="empty-state">Gösterilecek istasyon yok.</td></tr>';
+          updateCounts();
+          return;
+        }
+
+        tbody.innerHTML = filtered
+          .map(
+            (s) => `
+          <tr>
+            <td><input type="checkbox" data-check-id="${s.id}" ${s.checked ? "checked" : ""} /></td>
+            <td><strong>${escapeHtml(s.name)}</strong></td>
+            <td><span class="freq-badge">${s.freq.toFixed(1)} MHz</span></td>
+            <td style="color:#64748b;">${escapeHtml(s.district)}</td>
+            <td><button type="button" class="btn btn-danger-soft btn-sm" data-del-id="${s.id}" style="padding:3px 7px;">×</button></td>
+          </tr>`
+          )
+          .join("");
+
+        updateCounts();
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function switchTab(tab) {
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.tab === tab);
+        });
+        document.querySelectorAll(".view").forEach((v) => {
+          v.classList.toggle("active", v.id === "view-" + tab);
+        });
+        updateCounts();
+      }
+
+      function parseBulkText(text) {
+        const lines = text.split(/\r?\n/);
+        let added = 0;
+        lines.forEach((raw) => {
+          const line = raw.trim();
+          if (!line) return;
+          // Find a frequency number like 87.5 or 101,3
+          const m = line.match(/(\d{2,3}(?:[.,]\d{1,3})?)\s*(?:mhz)?/i);
+          if (!m) return;
+          const freq = parseNum(m[1]);
+          if (!Number.isFinite(freq) || freq < 30 || freq > 1000) return;
+          let name = line
+            .replace(m[0], "")
+            .replace(/[;\t,|]+/g, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+          if (!name) name = "İstasyon " + freq.toFixed(1);
+          if (addStation(name, freq, "Yapıştırılan", true)) added++;
+        });
+        return added;
+      }
+
+      function runAnalysis() {
+        const target = parseNum($("targetFreq").value);
+        const tol = parseNum($("thresholdFreq").value);
+        const useSingle = $("chkSingle").checked;
+        const useTwo = $("chkTwo").checked;
+        const useThree = $("chkThree").checked;
+
+        if (!Number.isFinite(target) || target <= 0) {
+          showToast("Geçerli bir etkilenen frekans girin (ör. 114.30).");
+          return;
+        }
+        if (!Number.isFinite(tol) || tol < 0 || tol > 5) {
+          showToast("Geçerli bir yakınlık eşiği girin (ör. 0.1).");
+          return;
+        }
+        if (!useSingle && !useTwo && !useThree) {
+          showToast("En az bir grup türü (Tekli/İkili/Üçlü) seçin.");
+          return;
+        }
+
+        const active = stations.filter((s) => s.checked);
+        if (active.length === 0) {
+          showToast("Önce Kaynaklar sekmesinden istasyon işaretleyin.");
+          switchTab("kaynaklar");
+          return;
+        }
+
+        const results = [];
+        const MAX_RESULTS = 600;
+
+        function pushMatch(groupType, formula, val, involved) {
+          const diff = val - target;
+          const absDiff = Math.abs(diff);
+          if (absDiff <= tol + 1e-9) {
+            results.push({
+              groupType,
+              formula,
+              calcFreq: val,
+              diff,
+              absDiff,
+              involved
+            });
+          }
+        }
+
+        // Single / Harmonics
+        if (useSingle) {
+          for (let i = 0; i < active.length; i++) {
+            const a = active[i];
+            pushMatch(1, "2f₁", 2 * a.freq, [a]);
+            pushMatch(1, "3f₁", 3 * a.freq, [a]);
+          }
+        }
+
+        // Two-transmitter products
+        if (useTwo) {
+          for (let i = 0; i < active.length; i++) {
+            for (let j = i + 1; j < active.length; j++) {
+              const a = active[i];
+              const b = active[j];
+              pushMatch(2, "2f₁ − f₂", 2 * a.freq - b.freq, [a, b]);
+              pushMatch(2, "2f₂ − f₁", 2 * b.freq - a.freq, [b, a]);
+              pushMatch(2, "f₁ + f₂", a.freq + b.freq, [a, b]);
+              pushMatch(2, "|f₁ − f₂|", Math.abs(a.freq - b.freq), [a, b]);
+              pushMatch(2, "3f₁ − 2f₂", 3 * a.freq - 2 * b.freq, [a, b]);
+              pushMatch(2, "3f₂ − 2f₁", 3 * b.freq - 2 * a.freq, [b, a]);
+            }
+          }
+        }
+
+        // Three-transmitter 3rd-order products (f1 + f2 - f3)
+        if (useThree) {
+          for (let i = 0; i < active.length; i++) {
+            for (let j = i + 1; j < active.length; j++) {
+              for (let k = j + 1; k < active.length; k++) {
+                const a = active[i];
+                const b = active[j];
+                const c = active[k];
+                pushMatch(3, "f₁ + f₂ − f₃", a.freq + b.freq - c.freq, [a, b, c]);
+                pushMatch(3, "f₁ + f₃ − f₂", a.freq + c.freq - b.freq, [a, c, b]);
+                pushMatch(3, "f₂ + f₃ − f₁", b.freq + c.freq - a.freq, [b, c, a]);
+              }
+            }
+          }
+        }
+
+        results.sort((x, y) => x.absDiff - y.absDiff || x.groupType - y.groupType);
+        allMatches = results.slice(0, MAX_RESULTS);
+
+        // Update KPIs
+        const c1 = results.filter((r) => r.groupType === 1).length;
+        const c2 = results.filter((r) => r.groupType === 2).length;
+        const c3 = results.filter((r) => r.groupType === 3).length;
+        $("kpiTotal").textContent = results.length;
+        $("kpiSingle").textContent = c1;
+        $("kpiTwo").textContent = c2;
+        $("kpiThree").textContent = c3;
+        $("kpiGrid").style.display = "grid";
+
+        // Populate heard-channel dropdown with participating stations
+        const counts = new Map();
+        results.forEach((r) => {
+          r.involved.forEach((s) => {
+            const key = stationKey(s);
+            counts.set(key, (counts.get(key) || 0) + 1);
+          });
+        });
+
+        const sortedStations = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
+        const heardSel = $("heardSelect");
+        const prev = heardSel.value;
+        heardSel.innerHTML =
+          '<option value="">— Tümü (Filtre yok) —</option>' +
+          sortedStations
+            .map(([k, cnt]) => `<option value="${escapeHtml(k)}">${escapeHtml(k)} — ${cnt} eşleşme</option>`)
+            .join("");
+        if (counts.has(prev)) heardSel.value = prev;
+
+        runPinpointSolver(target, tol, active);
+        $("suspectCard").style.display = results.length > 0 ? "block" : "none";
+        renderResults();
+        // Compact tabbed UX: default to short summary tab (details closed until clicked)
+        const hintEl = $("btkInitialHint");
+        if (hintEl) hintEl.style.display = "none";
+        const tabsEl = $("btkResultTabs");
+        if (tabsEl) tabsEl.style.display = "grid";
+        const cntEl = $("btkResCountBadge");
+        if (cntEl) cntEl.textContent = String(allMatches.length);
+        window.switchBtkResultTab("summary");
+
+        // If user didn't enter a heard frequency and pinpointCard stayed hidden, show top-3 closest matches concisely!
+        const ppCard = $("pinpointCard");
+        const ppBody = $("pinpointBody");
+        if (ppCard && ppBody && ppCard.style.display !== "none" && ppBody.innerHTML.trim()) {
+          // Highlight heard-frequency pinpoint hits as KESİN (Red)
+          ppBody.querySelectorAll(".pinpoint-hit").forEach(el => {
+            el.classList.add("is-exact");
+          });
+          if (!ppBody.querySelector(".pinpoint-legend")) {
+            ppBody.insertAdjacentHTML("afterbegin", '<div class="pinpoint-legend"><span class="badge-exact">🔴 Kırmızı: Duyulan Frekansla Kesin Eşleşme</span><span class="badge-suspect">🟡 Sarı: Şüpheli</span></div>');
+          }
+        }
+        if (ppCard && ppBody && (ppCard.style.display === "none" || !ppBody.innerHTML.trim())) {
+          if (allMatches.length > 0) {
+            const topN = allMatches.slice(0, 5);
+            const exactCount = topN.filter(m => Math.abs(m.diff) <= 0.025).length;
+            let h = '<div class="pinpoint-legend">' +
+                    '<span class="badge-exact">🔴 Kırmızı: Kesin (≤0.025 MHz)</span>' +
+                    '<span class="badge-suspect">🟡 Sarı: Şüpheli</span>' +
+                    '</div>';
+            topN.forEach((m, i) => {
+              const isExact = Math.abs(m.diff) <= 0.025;
+              const cls = isExact ? "is-exact" : "is-suspect";
+              const badge = isExact
+                ? '<span class="badge-exact">KESİN</span>'
+                : '<span class="badge-suspect">ŞÜPHELİ</span>';
+              const names = m.involved.map(s => '<strong>' + s.freq.toFixed(2) + '</strong> ' + escapeHtml(s.name || 'İstasyon')).join(' · ');
+              h += '<div class="pinpoint-hit ' + cls + '" style="padding:8px 10px;margin-top:6px;">' +
+                   '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                   '<span class="pinpoint-freq" style="font-size:13.5px;color:' + (isExact ? '#dc2626' : '#b45309') + ';">' + m.calcFreq.toFixed(3) + ' MHz &nbsp;(' + escapeHtml(m.formula) + ')</span>' +
+                   '<span style="display:inline-flex;gap:5px;align-items:center;">' + badge + '<span class="type-badge">Δ ' + Math.abs(m.diff).toFixed(3) + '</span></span>' +
+                   '</div>' +
+                   '<div style="font-size:11.5px;color:var(--text-primary);margin-top:4px;">' + names + '</div>' +
+                   '</div>';
+            });
+            ppBody.innerHTML = h;
+            ppCard.style.display = "block";
+          } else {
+            ppBody.innerHTML = '<div style="font-size:12.5px;">Eşik değeri içinde eşleşme bulunamadı. Eşik değerini biraz artırmayı deneyin.</div>';
+            ppCard.style.display = "block";
+          }
+        }
+        showToast(
+          results.length > 0
+            ? `${results.length} olası eşleşme bulundu.`
+            : "Bu eşik değerinde eşleşme bulunamadı."
+        );
+      }
+
+      function runPinpointSolver(target, tol, active) {
+        const d1 = parseNum($("heardFreq1").value);
+        const d2 = parseNum($("heardFreq2").value);
+        const card = $("pinpointCard");
+        const body = $("pinpointBody");
+        const has1 = Number.isFinite(d1) && d1 > 0;
+        const has2 = Number.isFinite(d2) && d2 > 0;
+
+        if (!has1 && !has2) {
+          card.style.display = "none";
+          return;
+        }
+
+        const hits = [];
+        const matchStation = (fTarget) =>
+          active.filter((s) => Math.abs(s.freq - fTarget) <= tol + 1e-9);
+
+        const pushCandidate = (formulaDesc, suspectFreq, pairInfo) => {
+          if (!Number.isFinite(suspectFreq) || suspectFreq < 65 || suspectFreq > 110) return;
+          const matches = matchStation(suspectFreq);
+          if (matches.length > 0) {
+            matches.forEach((m) => {
+              hits.push({
+                exact: true,
+                station: m,
+                calcSuspect: suspectFreq,
+                diff: m.freq - suspectFreq,
+                formulaDesc,
+                pairInfo
+              });
+            });
+          } else {
+            hits.push({
+              exact: false,
+              station: null,
+              calcSuspect: suspectFreq,
+              diff: 0,
+              formulaDesc,
+              pairInfo
+            });
+          }
+        };
+
+        if (has1 && has2) {
+          // 3-transmitter inverse: solve for 3rd suspect station
+          pushCandidate(`f₁ + f₂ − f₃ = ${target.toFixed(2)}`, d1 + d2 - target, `${d1.toFixed(2)} + ${d2.toFixed(2)} − f₃`);
+          pushCandidate(`f₃ + f₁ − f₂ = ${target.toFixed(2)}`, target - d1 + d2, `f₃ + ${d1.toFixed(2)} − ${d2.toFixed(2)}`);
+          pushCandidate(`f₃ + f₂ − f₁ = ${target.toFixed(2)}`, target - d2 + d1, `f₃ + ${d2.toFixed(2)} − ${d1.toFixed(2)}`);
+          // Also check direct 2-transmitter match between d1 and d2
+          [
+            ["2f₁ − f₂", 2 * d1 - d2],
+            ["2f₂ − f₁", 2 * d2 - d1],
+            ["3f₁ − 2f₂", 3 * d1 - 2 * d2],
+            ["3f₂ − 2f₁", 3 * d2 - 2 * d1]
+          ].forEach(([lbl, val]) => {
+            if (Math.abs(val - target) <= tol + 1e-9) {
+              hits.unshift({
+                exact: true,
+                directPair: true,
+                station: { name: "Doğrudan İkili Eşleşme", freq: val, district: `${d1.toFixed(2)} & ${d2.toFixed(2)}` },
+                calcSuspect: val,
+                diff: val - target,
+                formulaDesc: `${lbl} = ${val.toFixed(2)} MHz`,
+                pairInfo: `Girdiğiniz iki frekans doğrudan hedefi vuruyor`
+              });
+            }
+          });
+        } else {
+          const d = has1 ? d1 : d2;
+          // 2-transmitter inverse solving for unknown suspect FM transmitter f_s
+          pushCandidate(`2fₛ − f_d = ${target.toFixed(2)}`, (target + d) / 2, `Duyulan: ${d.toFixed(2)} MHz`);
+          pushCandidate(`2f_d − fₛ = ${target.toFixed(2)}`, 2 * d - target, `Duyulan: ${d.toFixed(2)} MHz`);
+          pushCandidate(`3fₛ − 2f_d = ${target.toFixed(2)}`, (target + 2 * d) / 3, `Duyulan: ${d.toFixed(2)} MHz`);
+          pushCandidate(`3f_d − 2fₛ = ${target.toFixed(2)}`, (3 * d - target) / 2, `Duyulan: ${d.toFixed(2)} MHz`);
+        }
+
+        // Deduplicate & show exact station matches first
+        const exactHits = hits.filter((h) => h.exact);
+        const theoreticalHits = hits.filter((h) => !h.exact);
+        const ordered = [...exactHits, ...theoreticalHits];
+
+        if (ordered.length === 0) {
+          body.innerHTML = `<div style="font-size:12.5px; color:#7f1d1d;">FM bandında (65–110 MHz) bu duyulan frekanslarla doğrudan ikili/üçlü çözüm bulunamadı. Eşik değerini biraz artırmayı deneyin.</div>`;
+        } else {
+          body.innerHTML = ordered
+            .map((h) => {
+              if (h.exact) {
+                const sign = h.diff >= 0 ? "+" : "";
+                return `
+                  <div class="pinpoint-hit">
+                    <div>
+                      <div class="pinpoint-freq">${h.station.freq.toFixed(1)} MHz — ${escapeHtml(h.station.name)}</div>
+                      <div style="font-size:12px; color:#475569;">İlçe / Bilgi: <strong>${escapeHtml(h.station.district)}</strong> &bull; <span class="mono">${escapeHtml(h.formulaDesc)}</span></div>
+                    </div>
+                    <span class="type-badge" style="background:#dc2626; color:#fff;">${h.directPair ? "DOĞRUDAN VURUŞ" : "NOKTA ATIŞI (Δ " + sign + h.diff.toFixed(2) + ")"}</span>
+                  </div>`;
+              }
+              return `
+                <div class="pinpoint-hit" style="border-color:#fde68a; background:#fffbeb;">
+                  <div>
+                    <div style="font-size:13.5px; font-weight:700; color:#92400e;">${h.calcSuspect.toFixed(2)} MHz (Teorik Şüpheli — Listede eşleşme yok)</div>
+                    <div style="font-size:11.5px; color:#78350f;"><span class="mono">${escapeHtml(h.formulaDesc)}</span> &bull; ${escapeHtml(h.pairInfo)}</div>
+                  </div>
+                  <span class="type-badge type-3">Teorik</span>
+                </div>`;
+            })
+            .join("");
+        }
+        card.style.display = "block";
+      }
+
+      function renderResults() {
+        const heard = $("heardSelect").value;
+        const gFilter = $("groupFilter").value;
+        const container = $("resultsContainer");
+
+        let rows = allMatches.filter((r) => {
+          if (gFilter !== "all" && String(r.groupType) !== gFilter) return false;
+          if (heard && !r.involved.some((s) => stationKey(s) === heard)) return false;
+          return true;
+        });
+
+        // Build suspect counter when a heard channel is selected
+        if (heard && rows.length > 0) {
+          const suspectMap = new Map();
+          rows.forEach((r) => {
+            r.involved.forEach((s) => {
+              const k = stationKey(s);
+              if (k !== heard) {
+                suspectMap.set(k, (suspectMap.get(k) || 0) + 1);
+              }
+            });
+          });
+          const topSuspects = Array.from(suspectMap.entries())
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 6);
+          const maxC = topSuspects.length ? topSuspects[0][1] : 1;
+
+          $("suspectList").innerHTML = topSuspects
+            .map(
+              ([name, cnt]) => `
+            <div class="suspect-item">
+              <strong style="min-width:165px; max-width:45%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(name)}</strong>
+              <div class="suspect-bar-wrap"><div class="suspect-bar" style="width:${Math.round((cnt / maxC) * 100)}%"></div></div>
+              <span class="mono" style="font-weight:700; color:#991b1b;">${cnt} grup</span>
+            </div>`
+            )
+            .join("");
+          $("suspectSummary").style.display = "block";
+        } else {
+          $("suspectSummary").style.display = "none";
+        }
+
+        $("resultSubtitle").textContent =
+          rows.length + " sonuç gösteriliyor" + (heard ? ` ("${heard}" filtresi aktif)` : "");
+
+        if (rows.length === 0) {
+          container.innerHTML =
+            '<div class="empty-state">Seçili filtrelere uygun intermodülasyon eşleşmesi bulunamadı. Eşik değerini biraz büyütmeyi deneyebilirsiniz (örn. 0.2).</div>';
+          return;
+        }
+
+        const shown = rows.slice(0, 250);
+        container.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:74px;">Grup</th>
+                  <th style="width:94px;">Formül</th>
+                  <th style="width:92px;">Hesap</th>
+                  <th style="width:82px;">Sapma (Δ)</th>
+                  <th>Etkileşen Kanallar <span style="font-weight:400; color:#64748b;">(duyulanı seçmek için dokunun)</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                ${shown
+                  .map((r) => {
+                    const cls = r.groupType === 1 ? "type-1" : r.groupType === 2 ? "type-2" : "type-3";
+                    const lbl = r.groupType === 1 ? "Tekli" : r.groupType === 2 ? "İkili" : "Üçlü";
+                    const sign = r.diff >= 0 ? "+" : "";
+                    const chips = r.involved
+                      .map((s) => {
+                        const k = stationKey(s);
+                        let cCls = "station-chip";
+                        if (heard && k === heard) cCls += " heard";
+                        else if (heard) cCls += " suspect";
+                        return `<span class="${cCls}" data-pick-heard="${escapeHtml(k)}">${escapeHtml(s.name)} <b>${s.freq.toFixed(1)}</b></span>`;
+                      })
+                      .join("");
+                    return `
+                    <tr>
+                      <td><span class="type-badge ${cls}">${lbl}</span></td>
+                      <td class="mono" style="font-weight:600;">${r.formula}</td>
+                      <td><span class="freq-badge">${r.calcFreq.toFixed(2)}</span></td>
+                      <td class="mono" style="color:${r.absDiff < 0.03 ? "#dc2626" : "#334155"}; font-weight:600;">${sign}${r.diff.toFixed(2)}</td>
+                      <td>${chips}</td>
+                    </tr>`;
+                  })
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+          ${rows.length > 250 ? `<p class="sub" style="margin:8px 0 0; text-align:center;">İlk 250 sonuç listeleniyor (toplam ${rows.length}). Duyulan kanalı seçerek daraltabilirsiniz.</p>` : ""}
+        `;
+      }
+
+      function copyResults() {
+        const heard = $("heardSelect").value;
+        const gFilter = $("groupFilter").value;
+        const target = $("targetFreq").value;
+        const tol = $("thresholdFreq").value;
+        const rows = allMatches.filter((r) => {
+          if (gFilter !== "all" && String(r.groupType) !== gFilter) return false;
+          if (heard && !r.involved.some((s) => stationKey(s) === heard)) return false;
+          return true;
+        }).slice(0, 60);
+
+        if (rows.length === 0) {
+          showToast("Kopyalanacak sonuç yok.");
+          return;
+        }
+
+        const lines = [
+          `BTK İntermodülasyon Analiz Raporu`,
+          `Etkilenen: ${target} MHz | Eşik: ±${tol} MHz` + (heard ? ` | Duyulan: ${heard}` : ""),
+          ""
+        ];
+        rows.forEach((r) => {
+          const sign = r.diff >= 0 ? "+" : "";
+          const grp = r.groupType === 1 ? "Tekli" : r.groupType === 2 ? "İkili" : "Üçlü";
+          const st = r.involved.map((s) => `${s.name} (${s.freq.toFixed(1)})`).join(" | ");
+          lines.push(`[${grp}] ${r.formula} = ${r.calcFreq.toFixed(2)} MHz (Δ ${sign}${r.diff.toFixed(2)}) -> ${st}`);
+        });
+
+        const text = lines.join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast("Sonuçlar panoya kopyalandı."),
+            () => fallbackCopy(text)
+          );
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("Sonuçlar panoya kopyalandı.");
+        } catch (e) {
+          showToast("Kopyalama başarısız oldu.");
+        }
+        document.body.removeChild(ta);
+      }
+
+      // ==================== CANLI RTÜK (81 İL / İLÇE) ====================
+      const RTUK_PROXY = "https://rtuk-proxy.21kanatburak.workers.dev";
+      let rtukDistrictCache = [];
+
+      function setRtukBadge(text, bg, color) {
+        const el = $("rtukStatusBadge");
+        if (!el) return;
+        el.textContent = text;
+        el.style.background = bg || "#e0f2fe";
+        el.style.color = color || "#0369a1";
+      }
+
+      async function loadRtukCities() {
+        setRtukBadge("81 il yükleniyor...", "#fef3c7", "#92400e");
+        const citySel = $("rtukCitySelect");
+        try {
+          const res = await fetch(`${RTUK_PROXY}/iller`);
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json();
+          const cities = Array.isArray(data.cities) ? data.cities : [];
+          if (cities.length === 0) throw new Error("Boş il listesi");
+
+          citySel.innerHTML =
+            '<option value="">— İl Seçin (' + cities.length + ' il) —</option>' +
+            cities
+              .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`)
+              .join("");
+
+          setRtukBadge(`Canlı (${cities.length} il hazır)`, "#dcfce7", "#15803d");
+        } catch (err) {
+          citySel.innerHTML = '<option value="">Bağlantı kurulamadı (Hazır liste kullanın)</option>';
+          setRtukBadge("Çevrimdışı / Hata", "#fee2e2", "#b91c1c");
+        }
+      }
+
+      async function loadRtukDistricts(sehirId) {
+        const distSel = $("rtukDistrictSelect");
+        rtukDistrictCache = [];
+        if (!sehirId) {
+          distSel.innerHTML = '<option value="">Önce il seçin</option>';
+          return;
+        }
+        distSel.innerHTML = '<option value="">İlçeler yükleniyor...</option>';
+        setRtukBadge("İlçeler çekiliyor...", "#fef3c7", "#92400e");
+        try {
+          const res = await fetch(`${RTUK_PROXY}/ilceler?sehirId=${encodeURIComponent(sehirId)}`);
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json();
+          const dists = Array.isArray(data.districts) ? data.districts : [];
+          rtukDistrictCache = dists;
+          if (dists.length === 0) {
+            distSel.innerHTML = '<option value="">İlçe bulunamadı</option>';
+            setRtukBadge("İlçe yok", "#fee2e2", "#b91c1c");
+            return;
+          }
+          distSel.innerHTML =
+            `<option value="__ALL__">Tüm İlçeler (${dists.length} ilçe — İl geneli)</option>` +
+            dists
+              .map((d) => `<option value="${escapeHtml(d.id)}">${escapeHtml(d.name)}</option>`)
+              .join("");
+          setRtukBadge(`${dists.length} ilçe hazır`, "#dcfce7", "#15803d");
+        } catch (err) {
+          distSel.innerHTML = '<option value="">İlçe çekilemedi</option>';
+          setRtukBadge("Bağlantı hatası", "#fee2e2", "#b91c1c");
+          showToast("İlçeler alınamadı, internet bağlantınızı kontrol edin.");
+        }
+      }
+
+      function extractNameFromCells(cells, freq) {
+        // RTÜK sonuc tablosunda cells[1] dogrudan istasyon/yayinci adidir
+        if (cells && cells.length >= 2) {
+          const direct = String(cells[1] || "").trim();
+          if (direct.length > 1 && !/^\d+[.,]?\d*$/.test(direct)) {
+            return direct;
+          }
+        }
+        const candidates = (cells || [])
+          .map((c) => String(c || "").trim())
+          .filter((c) => c.length > 1 && !/^\d+[.,]?\d*$/.test(c) && !/^(r1|r2|r3|fm|tv|uhf|vhf|sira|no)$/i.test(c));
+        if (candidates.length === 0) return "Radyo " + freq.toFixed(1);
+        candidates.sort((a, b) => b.length - a.length);
+        return candidates[0];
+      }
+
+      async function fetchRtukBroadcasts(replace) {
+        const citySel = $("rtukCitySelect");
+        const distSel = $("rtukDistrictSelect");
+        const tur = $("rtukTypeSelect").value || "FM";
+        const distId = distSel.value;
+
+        if (!citySel.value) {
+          showToast("Önce listeden bir il seçin.");
+          return;
+        }
+        if (!distId) {
+          showToast("Önce bir ilçe veya Tüm İlçeler seçin.");
+          return;
+        }
+
+        const targets =
+          distId === "__ALL__"
+            ? rtukDistrictCache
+            : rtukDistrictCache.filter((d) => String(d.id) === String(distId));
+
+        if (targets.length === 0) {
+          showToast("Seçili ilçe bulunamadı.");
+          return;
+        }
+
+        const btn1 = $("btnRtukFetch");
+        const btn2 = $("btnRtukReplace");
+        btn1.disabled = true;
+        btn2.disabled = true;
+        if (replace) {
+          stations = [];
+          allMatches = [];
+          $("kpiGrid").style.display = "none";
+          $("suspectCard").style.display = "none";
+          $("pinpointCard").style.display = "none";
+          $("resultsContainer").innerHTML = '<div class="empty-state">Yeni liste yüklendi. Etkilenen frekansı girip <strong>Analizi Başlat</strong> butonuna tıklayın.</div>';
+          $("resultSubtitle").textContent = "Henüz analiz yapılmadı";
+        }
+
+        let totalAdded = 0;
+        let done = 0;
+        setRtukBadge(`Çekiliyor 0/${targets.length}`, "#fef3c7", "#92400e");
+
+        try {
+          for (const d of targets) {
+            try {
+              const res = await fetch(
+                `${RTUK_PROXY}/frekanslar?sehirId=${encodeURIComponent(citySel.value)}&ilceId=${encodeURIComponent(d.id)}&tur=${encodeURIComponent(tur)}`
+              );
+              if (res.ok) {
+                const data = await res.json();
+                const rows = Array.isArray(data.broadcasts) ? data.broadcasts : [];
+                rows.forEach((row) => {
+                  const f = Number(row.freq);
+                  if (!Number.isFinite(f) || f < 65 || f > 1000) return;
+                  const name = extractNameFromCells(row.cells || [], f);
+                  if (addStation(name, f, d.name, true)) totalAdded++;
+                });
+              }
+            } catch (e) {}
+            done++;
+            setRtukBadge(`Çekiliyor ${done}/${targets.length}`, "#fef3c7", "#92400e");
+          }
+          renderStations();
+          setRtukBadge(`Tamamlandı (+${totalAdded} kayıt)`, "#dcfce7", "#15803d");
+          showToast(
+            totalAdded > 0
+              ? `RTÜK'ten ${totalAdded} yayın RTV listesine eklendi.`
+              : "Yeni kayıt bulunamadı (liste zaten ekli veya boş olabilir)."
+          );
+        } finally {
+          btn1.disabled = false;
+          btn2.disabled = false;
+        }
+      }
+
+      // Wire events
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      $("btnGoCalc").addEventListener("click", () => switchTab("hesaplama"));
+
+      $("btnAddManual").addEventListener("click", () => {
+        const name = $("manualName").value;
+        const freq = parseNum($("manualFreq").value);
+        if (addStation(name, freq, "Manuel", true)) {
+          $("manualName").value = "";
+          $("manualFreq").value = "";
+          renderStations();
+          showToast("İstasyon eklendi.");
+        } else {
+          showToast("Geçerli ve listede olmayan bir ad / frekans girin.");
+        }
+      });
+
+      $("btnParsePaste").addEventListener("click", () => {
+        const added = parseBulkText($("pasteBox").value);
+        if (added > 0) {
+          $("pasteBox").value = "";
+          renderStations();
+          showToast(`${added} istasyon eklendi.`);
+        } else {
+          showToast("Eklenecek geçerli frekans satırı bulunamadı.");
+        }
+      });
+
+      $("csvInput").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const added = parseBulkText(String(reader.result || ""));
+          renderStations();
+          showToast(added > 0 ? `Dosyadan ${added} istasyon eklendi.` : "Dosyada geçerli kayıt bulunamadı.");
+        };
+        reader.readAsText(file, "UTF-8");
+        e.target.value = "";
+      });
+
+      $("btnSelectAll").addEventListener("click", () => {
+        stations.forEach((s) => (s.checked = true));
+        renderStations();
+      });
+
+      $("btnSelectNone").addEventListener("click", () => {
+        stations.forEach((s) => (s.checked = false));
+        renderStations();
+      });
+
+      $("btnClearList").addEventListener("click", () => {
+        stations = [];
+        allMatches = [];
+        renderStations();
+        $("kpiGrid").style.display = "none";
+        $("suspectCard").style.display = "none";
+        $("resultsContainer").innerHTML =
+          '<div class="empty-state">Liste temizlendi. Yeni istasyon ekleyip analizi tekrar başlatabilirsiniz.</div>';
+        $("resultSubtitle").textContent = "Henüz analiz yapılmadı";
+        showToast("RTV listesi temizlendi.");
+      });
+
+      $("chkMaster").addEventListener("change", (e) => {
+        const val = e.target.checked;
+        stations.forEach((s) => (s.checked = val));
+        renderStations();
+      });
+
+      $("filterInput").addEventListener("input", renderStations);
+
+      // Event delegation for RTV table checkboxes and delete buttons
+      $("rtvTableBody").addEventListener("change", (e) => {
+        const cb = e.target.closest("[data-check-id]");
+        if (!cb) return;
+        const id = Number(cb.dataset.checkId);
+        const st = stations.find((s) => s.id === id);
+        if (st) st.checked = cb.checked;
+        updateCounts();
+      });
+
+      $("rtvTableBody").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-del-id]");
+        if (!btn) return;
+        const id = Number(btn.dataset.delId);
+        stations = stations.filter((s) => s.id !== id);
+        renderStations();
+      });
+
+      $("btnAnalyze").addEventListener("click", runAnalysis);
+      $("heardSelect").addEventListener("change", renderResults);
+      $("groupFilter").addEventListener("change", renderResults);
+      $("btnCopyResults").addEventListener("click", copyResults);
+
+      // Clickable chips in results to pick heard channel immediately
+      $("resultsContainer").addEventListener("click", (e) => {
+        const chip = e.target.closest("[data-pick-heard]");
+        if (!chip) return;
+        const key = chip.dataset.pickHeard;
+        $("heardSelect").value = $("heardSelect").value === key ? "" : key;
+        renderResults();
+      });
+
+      // Initialize immediately with Hatay Antakya preset + initial analysis for 114.30 MHz
+      $("rtukCitySelect").addEventListener("change", (e) => loadRtukDistricts(e.target.value));
+      $("btnRtukFetch").addEventListener("click", () => fetchRtukBroadcasts(false));
+      $("btnRtukReplace").addEventListener("click", () => fetchRtukBroadcasts(true));
+      $("btnRtukReloadCities").addEventListener("click", loadRtukCities);
+
+      loadRtukCities();
+      renderStations();
+    
+
+
+
+      const btnRtukClearList = $("btnRtukClearList");
+      if (btnRtukClearList) {
+        btnRtukClearList.addEventListener("click", () => {
+          stations = [];
+          allMatches = [];
+          if (typeof renderSources === "function") renderSources();
+          if (typeof updateCounts === "function") updateCounts();
+          if ($("pinpointCard")) $("pinpointCard").style.display = "none";
+          if ($("pinpointBody")) $("pinpointBody").innerHTML = "";
+          if ($("kpiGrid")) $("kpiGrid").style.display = "none";
+          if ($("suspectCard")) $("suspectCard").style.display = "none";
+          if ($("btkResultTabs")) $("btkResultTabs").style.display = "none";
+          if ($("btkResDetailsPane")) $("btkResDetailsPane").style.display = "none";
+          if ($("btkResSummaryPane")) $("btkResSummaryPane").style.display = "block";
+          if ($("btkInitialHint")) $("btkInitialHint").style.display = "block";
+          if ($("resultsContainer")) {
+            $("resultsContainer").innerHTML = '<div class="empty-state">Liste temizlendi. Yeni il/ilçe seçip <strong>RTÜK\'ten Getir</strong> butonuna basın.</div>';
+          }
+          if ($("resultSubtitle")) $("resultSubtitle").textContent = "Liste temizlendi";
+          showToast("Liste temizlendi — yeni il seçebilirsiniz");
+        });
+      }
+
+      window.switchBtkResultTab = function (tab) {
+        const isDetails = tab === "details";
+        const sumPane = $("btkResSummaryPane");
+        const detPane = $("btkResDetailsPane");
+        const sumBtn = $("btkResTabSummary");
+        const detBtn = $("btkResTabDetails");
+        if (sumPane) sumPane.style.display = isDetails ? "none" : "block";
+        if (detPane) detPane.style.display = isDetails ? "block" : "none";
+        if (sumBtn) sumBtn.classList.toggle("active", !isDetails);
+        if (detBtn) detBtn.classList.toggle("active", isDetails);
+      };
+
+      window.btkEnsureCitiesLoaded = function () {
+        if (!window._btkCitiesLoaded && typeof loadRtukCities === "function") {
+          window._btkCitiesLoaded = true;
+          loadRtukCities();
+        }
+      };
+
+      window.transferBtkToNote = function () {
+        const tf = ($("targetFreq") && $("targetFreq").value || "").trim();
+        if (!tf) {
+          showToast("Aktarmak için şikayet frekansı girin");
+          return;
+        }
+        const noteFreq = document.getElementById("noteFreq");
+        const noteDetail = document.getElementById("noteDetail");
+        if (noteFreq) noteFreq.value = tf.replace(".", ",");
+        const lines = ["[BTK RTÜK Canlı Analiz] Şikayet: " + tf + " MHz"];
+        const h1 = ($("heardFreq1") && $("heardFreq1").value || "").trim();
+        const h2 = ($("heardFreq2") && $("heardFreq2").value || "").trim();
+        if (h1) lines.push("1. Sesi Duyulan: " + h1 + " MHz");
+        if (h2) lines.push("2. Sesi Duyulan: " + h2 + " MHz");
+        const pp = $("pinpointBody");
+        if (pp && pp.innerText.trim()) {
+          lines.push("--- Nokta Atışı ---");
+          lines.push(pp.innerText.trim().slice(0, 600));
+        } else if (typeof allMatches !== "undefined" && allMatches.length) {
+          lines.push("Toplam eşleşme: " + allMatches.length);
+          allMatches.slice(0, 5).forEach((m, i) => {
+            lines.push((i + 1) + ". " + m.type + " -> " + m.result.toFixed(3) + " MHz | " + m.formula);
+          });
+        }
+        if (noteDetail) noteDetail.value = lines.join("\n");
+        if (typeof window.openView === "function") {
+          window.openView("notes");
+        }
+        showToast("BTK analizi Saha Notuna aktarıldı");
+      };
+
+      // Update transfer button visibility whenever pinpoint/results render
+      const _origRenderResults = typeof renderResults === "function" ? renderResults : null;
+      if (_origRenderResults) {
+        renderResults = function () {
+          _origRenderResults.apply(this, arguments);
+          const wrap = $("btkTransferWrap");
+          if (wrap) {
+            const hasMatches = Array.isArray(allMatches) && allMatches.length > 0;
+            const hasPinpoint = $("pinpointBody") && $("pinpointBody").innerText.trim().length > 0;
+            wrap.style.display = (hasMatches || hasPinpoint) ? "block" : "none";
+          }
+        };
+      }
+
+    })();
   </script>
 </body>
 
