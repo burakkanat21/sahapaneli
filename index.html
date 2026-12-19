@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 
 <html lang="tr">
@@ -2435,6 +2436,14 @@
       try {
 
         if (isScheme) {
+
+          if (window.isAndroidWebView()) {
+
+            window.showToast("Bu uygulama içi şema desteklenmiyor; not panoya kopyalandı.");
+
+            return false;
+
+          }
 
           window.location.href = url;
 
@@ -5612,7 +5621,9 @@
 
       var elWaApp = document.getElementById("directWaAppLink");
 
-      if (elWaApp) elWaApp.href = waAppUrl;
+      var useWebOnly = window.isAndroidWebView();
+
+      if (elWaApp) elWaApp.href = useWebOnly ? waWebUrl : waAppUrl;
 
       document.getElementById("directWaLink").href = waWebUrl;
 
@@ -5620,7 +5631,7 @@
 
       document.getElementById("directOutlookLink").href = outlookUrl;
 
-      document.getElementById("directMailtoLink").href = mailtoUrl;
+      document.getElementById("directMailtoLink").href = useWebOnly ? gmailUrl : mailtoUrl;
 
       window._lastNoteText = txt;
 
@@ -5678,6 +5689,22 @@
 
       }
 
+      if (window.isAndroidWebView()) {
+
+        if (evt && typeof evt.preventDefault === "function") evt.preventDefault();
+
+        var safeUrl = type === "wa"
+
+          ? "https://api.whatsapp.com/send?text=" + encodeURIComponent(t)
+
+          : "https://mail.google.com/mail/?view=cm&fs=1&su=" + encodeURIComponent(s) + "&body=" + encodeURIComponent(t);
+
+        window.openExternalUrl(safeUrl, null);
+
+        return false;
+
+      }
+
       return true;
 
     };
@@ -5688,13 +5715,25 @@
 
       var t = window._lastNoteText || "", s = window._lastNoteSubject || "TRT Saha Bildirimi";
 
+      var gmailUrl = "https://mail.google.com/mail/?view=cm&fs=1&su="+encodeURIComponent(s)+"&body="+encodeURIComponent(t);
+
       var mailtoUrl = "mailto:?subject="+encodeURIComponent(s)+"&body="+encodeURIComponent(t);
 
       document.getElementById("shareFallbackBox").style.display = "block";
 
-      window.copyTextToClipboard(t, function () { window.showToast("Not kopyalandı — E-posta açılıyor"); });
+      window.copyTextToClipboard(t, function () { window.showToast("Not kopyalandı — Gmail açılıyor"); });
 
-      window.openExternalUrl(mailtoUrl, "MAIL|" + s + "||" + t);
+      if (window.isAndroidWebView()) {
+
+        if (window.hasAppInventor()) window.notifyAppInventor("MAIL|" + s + "||" + t);
+
+        window.openExternalUrl(gmailUrl, null);
+
+      } else {
+
+        window.openExternalUrl(mailtoUrl, "MAIL|" + s + "||" + t);
+
+      }
 
       return false;
 
@@ -5712,7 +5751,9 @@
 
       window.copyTextToClipboard(t, function () { window.showToast("Not kopyalandı — WhatsApp açılıyor"); });
 
-      window.openExternalUrl(waUrl, "WA|" + t);
+      if (window.hasAppInventor()) window.notifyAppInventor("WA|" + t);
+
+      window.openExternalUrl(waUrl, null);
 
       return false;
 
