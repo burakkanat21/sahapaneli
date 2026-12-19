@@ -2317,6 +2317,313 @@
     }
     /* ==================== /RTÜK / BTK ==================== */
 
+  
+    /* === 18. FM Stereo MPX Dalga Üreteci === */
+    #view-mpx {
+      --mpx-surface: #ffffff;
+      --mpx-surface-2: #f8fafc;
+      --mpx-border: #e2e8f0;
+      --mpx-text: #0f172a;
+      --mpx-muted: #64748b;
+      --mpx-accent: #0f766e;
+      --mpx-accent-soft: #ccfbf1;
+      --mpx-c-mpx: #0d9488;
+      --mpx-c-mono: #2563eb;
+      --mpx-c-side: #9333ea;
+      --mpx-c-pilot: #d97706;
+      --mpx-c-sub38: #64748b;
+      --mpx-c-left: #16a34a;
+      --mpx-c-right: #dc2626;
+      --mpx-ok-bg: #ccfbf1;
+      --mpx-ok-fg: #0f766e;
+      --mpx-warn-bg: #fef3c7;
+      --mpx-warn-fg: #b45309;
+      --mpx-bad-bg: #fee2e2;
+      --mpx-bad-fg: #b91c1c;
+    }
+    body.dark-mode #view-mpx {
+      --mpx-surface: #1e293b;
+      --mpx-surface-2: #0f172a;
+      --mpx-border: #334155;
+      --mpx-text: #f1f5f9;
+      --mpx-muted: #94a3b8;
+      --mpx-accent: #14b8a6;
+      --mpx-accent-soft: rgba(20, 184, 166, 0.22);
+      --mpx-c-mpx: #2dd4bf;
+      --mpx-c-mono: #60a5fa;
+      --mpx-c-side: #c084fc;
+      --mpx-c-pilot: #fbbf24;
+      --mpx-c-sub38: #94a3b8;
+      --mpx-c-left: #4ade80;
+      --mpx-c-right: #f87171;
+      --mpx-ok-bg: rgba(15, 118, 110, 0.28);
+      --mpx-ok-fg: #2dd4bf;
+      --mpx-warn-bg: rgba(180, 83, 9, 0.28);
+      --mpx-warn-fg: #fbbf24;
+      --mpx-bad-bg: rgba(185, 28, 28, 0.28);
+      --mpx-bad-fg: #f87171;
+    }
+    #view-mpx .mpx-card {
+      background: var(--mpx-surface);
+      border: 1px solid var(--mpx-border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      color: var(--mpx-text);
+    }
+    #view-mpx .mpx-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    #view-mpx .mpx-card-head h3 {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--mpx-text);
+    }
+    #view-mpx .mpx-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    #view-mpx .mpx-btn {
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--mpx-border);
+      background: var(--mpx-surface-2);
+      color: var(--mpx-text);
+      cursor: pointer;
+    }
+    #view-mpx .mpx-btn:hover,
+    #view-mpx .mpx-btn.active {
+      border-color: var(--mpx-accent);
+      background: var(--mpx-accent-soft);
+      color: var(--mpx-accent);
+    }
+    #view-mpx .mpx-btn-primary {
+      background: var(--mpx-accent);
+      border-color: var(--mpx-accent);
+      color: #ffffff;
+    }
+    #view-mpx .mpx-btn-primary:hover {
+      background: var(--mpx-accent);
+      color: #ffffff;
+      opacity: 0.92;
+    }
+    #view-mpx .mpx-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    #view-mpx .mpx-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    #view-mpx .mpx-ctrl-group {
+      background: var(--mpx-surface-2);
+      border: 1px solid var(--mpx-border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    #view-mpx .mpx-ctrl-group h4 {
+      margin: 0 0 8px 0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--mpx-text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    #view-mpx .mpx-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    #view-mpx .mpx-field { margin-bottom: 8px; }
+    #view-mpx .mpx-field:last-child { margin-bottom: 0; }
+    #view-mpx .mpx-field-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: var(--mpx-muted);
+      margin-bottom: 3px;
+    }
+    #view-mpx .mpx-field-head input[type="number"] {
+      width: 76px !important;
+      padding: 3px 6px !important;
+      margin: 0 !important;
+      border-radius: 6px;
+      border: 1px solid var(--mpx-border);
+      background: var(--mpx-surface);
+      color: var(--mpx-text);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-align: right;
+    }
+    #view-mpx input[type="range"] {
+      width: 100%;
+      margin: 0;
+      accent-color: var(--mpx-accent);
+      cursor: pointer;
+    }
+    #view-mpx .mpx-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    #view-mpx .mpx-kpi {
+      background: var(--mpx-surface);
+      border: 1px solid var(--mpx-border);
+      border-radius: 12px;
+      padding: 10px 11px;
+    }
+    #view-mpx .mpx-kpi-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--mpx-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    #view-mpx .mpx-kpi-val {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--mpx-text);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    #view-mpx .mpx-kpi-sub {
+      font-size: 0.69rem;
+      color: var(--mpx-muted);
+      margin-top: 2px;
+    }
+    #view-mpx .mpx-status-pill {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    #view-mpx .mpx-status-ok { background: var(--mpx-ok-bg); color: var(--mpx-ok-fg); }
+    #view-mpx .mpx-status-warn { background: var(--mpx-warn-bg); color: var(--mpx-warn-fg); }
+    #view-mpx .mpx-status-bad { background: var(--mpx-bad-bg); color: var(--mpx-bad-fg); }
+    #view-mpx .mpx-scope-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    #view-mpx .mpx-traces {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    #view-mpx .mpx-trace-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--mpx-border);
+      background: var(--mpx-surface-2);
+      color: var(--mpx-text);
+      cursor: pointer;
+      user-select: none;
+    }
+    #view-mpx .mpx-trace-chip input { margin: 0; accent-color: var(--mpx-accent); width: auto !important; }
+    #view-mpx .mpx-zoom {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      color: var(--mpx-muted);
+    }
+    #view-mpx .mpx-zoom .mpx-btn { padding: 4px 8px; font-size: 0.71rem; }
+    #view-mpx .mpx-canvas-box {
+      position: relative;
+      width: 100%;
+      height: 290px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--mpx-border);
+      background: var(--mpx-surface-2);
+    }
+    #view-mpx canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+    #view-mpx .mpx-readout {
+      margin-top: 7px;
+      font-size: 0.74rem;
+      color: var(--mpx-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-variant-numeric: tabular-nums;
+      min-height: 1.2em;
+    }
+    #view-mpx .mpx-table-wrap {
+      overflow-x: auto;
+      max-height: 280px;
+      border: 1px solid var(--mpx-border);
+      border-radius: 10px;
+    }
+    #view-mpx table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.74rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--mpx-text);
+    }
+    #view-mpx th, #view-mpx td {
+      padding: 6px 8px;
+      text-align: right;
+      border-bottom: 1px solid var(--mpx-border);
+      white-space: nowrap;
+    }
+    #view-mpx th:first-child, #view-mpx td:first-child { text-align: left; }
+    #view-mpx thead th {
+      position: sticky;
+      top: 0;
+      background: var(--mpx-surface-2);
+      color: var(--mpx-muted);
+      font-weight: 700;
+    }
+    #view-mpx .mpx-formula-note {
+      font-size: 0.72rem;
+      color: var(--mpx-muted);
+      margin: 8px 0 0 0;
+    }
+    #view-mpx code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.71rem;
+      background: var(--mpx-surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--mpx-border);
+    }
+    @media (max-width: 600px) {
+      #view-mpx .mpx-canvas-box { height: 240px; }
+    }
+
   </style>
 
   <script>
@@ -2331,7 +2638,7 @@
 
     window.PAGE_META = {
 
-      "view-home":  { title: "TRT Saha Paneli", sub: "Verici İşletmeleri • 17 Modül • V13" },
+      "view-home":  { title: "TRT Saha Paneli", sub: "Verici İşletmeleri • 18 Modül • V13" },
 
       "view-rf":    { title: "Anten ve RF Kapsama", sub: "FSPL • Güç • Kablo • ERP • Kanal" },
 
@@ -2353,7 +2660,8 @@
 
       "view-note":  { title: "Saha Bakım / Arıza Notu", sub: "Şablon & Hızlı Paylaşım" },
 
-      "view-klima": { title: "Klima BTU & Elektrik", sub: "Alan • BTU • kW • Kablo • Sigorta" }
+      "view-klima": { title: "Klima BTU & Elektrik", sub: "Alan • BTU • kW • Kablo • Sigorta" },
+      "view-mpx":   { title: "FM Stereo MPX Dalga Üreteci", sub: "Osiloskop • 19/38 kHz Faz • Peak Kontrolü" }
 
     };
 
@@ -2872,6 +3180,7 @@
       else if (pageId === "view-klima") { window.calcKlimaFromArea(); window.calcKlimaFromBtu(); }
 
       else if (pageId === "view-note") window.buildFieldNote();
+      if (pageId === "view-mpx" && typeof window.mpxReset === "function") window.mpxReset();
 
     };
 
@@ -3003,7 +3312,7 @@
 
       }
 
-      var ids = ["view-home", "view-rf", "view-emr", "view-im", "view-komp", "view-elek", "view-sont", "view-conv", "view-gen", "view-rds", "view-klima", "view-note"];
+      var ids = ["view-home", "view-rf", "view-emr", "view-im", "view-komp", "view-elek", "view-sont", "view-conv", "view-gen", "view-rds", "view-klima", "view-note", "view-mpx"];
 
       for (var i = 0; i < ids.length; i++) {
 
@@ -3035,7 +3344,7 @@
 
         "view-home": "nav-home",
 
-        "view-rf": "nav-rf", "view-emr": "nav-rf", "view-im": "nav-rf", "view-rds": "nav-rf",
+        "view-rf": "nav-rf", "view-emr": "nav-rf", "view-im": "nav-rf", "view-rds": "nav-rf", "view-mpx": "nav-rf",
 
         "view-elek": "nav-elek", "view-komp": "nav-elek", "view-sont": "nav-elek", "view-gen": "nav-elek", "view-conv": "nav-elek", "view-klima": "nav-elek",
 
@@ -3051,6 +3360,7 @@
 
 
 
+      if (pageId === "view-mpx" && typeof window.mpxUpdateAll === "function") { setTimeout(window.mpxUpdateAll, 30); }
       try { window.scrollTo(0, 0); } catch (e) {}
 
       if (!skipPersist) window.saveFieldState();
@@ -5955,7 +6265,7 @@
 
           <div id="topBarTitle" class="topbar-title">TRT Saha Paneli</div>
 
-          <div id="topBarSub" class="topbar-sub">Verici İşletmeleri • 17 Modül</div>
+          <div id="topBarSub" class="topbar-sub">Verici İşletmeleri • 18 Modül</div>
 
         </div>
 
@@ -6126,6 +6436,7 @@
           <div class="menu-list">
 
             <button type="button" class="menu-item" onclick="window.showPage('view-note')"><div class="menu-left"><div class="menu-icon-box ic-slate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></div><div class="menu-text"><div class="menu-title"><span class="menu-num-pill">17</span> Saha Notları</div><div class="menu-sub">Şablon, kopyala, WhatsApp ve e-posta paylaşım altyapısı</div></div></div><svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+            <button type="button" class="menu-item" onclick="window.showPage('view-mpx')"><div class="menu-left"><div class="menu-icon-box ic-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M2 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0 2 2 2 0"></path></svg></div><div class="menu-text"><div class="menu-title"><span class="menu-num-pill">18</span> FM Stereo MPX Dalga Üreteci</div><div class="menu-sub">Canlı osiloskop, 19/38 kHz faz simülasyonu ve MPX Peak hesaplayıcı</div></div></div><svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
 
           </div>
 
@@ -7837,6 +8148,181 @@
 
       </section>
 
+    
+      <!-- 18. FM STEREO MPX DALGA ÜRETECİ -->
+      <section id="view-mpx" class="view">
+        <div class="mpx-card">
+          <div class="mpx-card-head">
+            <h3>Hızlı Test Senaryoları</h3>
+            <div class="mpx-actions">
+              <button type="button" class="mpx-btn" id="mpxBtnReset">Varsayılana Dön</button>
+              <button type="button" class="mpx-btn mpx-btn-primary" id="mpxBtnCsv">CSV İndir</button>
+            </div>
+          </div>
+          <div class="mpx-presets" id="mpxPresetBar">
+            <button type="button" class="mpx-btn mpx-preset active" data-preset="excel">Excel Varsayılan (L-Only)</button>
+            <button type="button" class="mpx-btn mpx-preset" data-preset="ronly">Sadece Sağ (R-Only)</button>
+            <button type="button" class="mpx-btn mpx-preset" data-preset="mono">Mono (L = R)</button>
+            <button type="button" class="mpx-btn mpx-preset" data-preset="antiphase">Anti-Faz (L = -R)</button>
+            <button type="button" class="mpx-btn mpx-preset" data-preset="pilot90">Pilot Faz Hatası (+90°)</button>
+            <button type="button" class="mpx-btn mpx-preset" data-preset="sub45">38 kHz Faz Kayması (+45°)</button>
+          </div>
+        </div>
+
+        <div class="mpx-card">
+          <div class="mpx-card-head">
+            <h3>Sinyal Parametreleri (Değerleri Buradan Değiştirin)</h3>
+          </div>
+          <div class="mpx-controls-grid">
+            <div class="mpx-ctrl-group">
+              <h4><span class="mpx-dot" style="background:var(--mpx-c-left)"></span>Left (Sol Kanal)</h4>
+              <div class="mpx-field">
+                <div class="mpx-field-head"><span>Frekans (Hz)</span><input type="number" id="mpxNumFL" min="100" max="15000" step="100" value="1000" /></div>
+                <input type="range" id="mpxRngFL" min="100" max="15000" step="100" value="1000" />
+              </div>
+              <div class="mpx-field">
+                <div class="mpx-field-head"><span>Genlik (V)</span><input type="number" id="mpxNumAL" min="0" max="1.5" step="0.05" value="1" /></div>
+                <input type="range" id="mpxRngAL" min="0" max="1.5" step="0.05" value="1" />
+              </div>
+              <div class="mpx-field">
+                <div class="mpx-field-head"><span>Faz (°)</span><input type="number" id="mpxNumPL" min="-180" max="180" step="5" value="0" /></div>
+                <input type="range" id="mpxRngPL" min="-180" max="180" step="5" value="0" />
+              </div>
+            </div>
+
+            <div class="mpx-ctrl-group">
+              <h4><span class="mpx-dot" style="background:var(--mpx-c-right)"></span>Right (Sağ Kanal)</h4>
+              <div class="mpx-field">
+                <div class="mpx-field-head"><span>Frekans (Hz)</span><input type="number" id="mpxNumFR" min="100" max="15000" step="100" value="1000" /></div>
+                <input type="range" id="mpxRngFR" min="100" max="15000" step="100" value="1000" />
+              </div>
+              <div class="mpx-field">
+                <div class="mpx-field-head"><span>Genlik (V)</span><input type="number" id="mpxNumAR" min="0" max="1.5" step="0.05" value="0" /></div>
+                <input type="range" id="mpxRngAR" min="0" max="1.5" step="0.05" value="0" />
+              </div>
+              <div class="mpx-field">
+                <div class="mpx-field-head"><span>Faz (°)</span><input type="number" id="mpxNumPR" min="-180" max="180" step="5" value="0" /></div>
+                <input type="range" id="mpxRngPR" min="-180" max="180" step="5" value="0" />
+              </div>
+            </div>
+
+            <div class="mpx-ctrl-group">
+              <h4><span class="mpx-dot" style="background:var(--mpx-c-pilot)"></span>19 kHz Pilot Tonu</h4>
+              <div class="mpx-field">
+                <div class="mpx-field-head"><span>Genlik (V)</span><input type="number" id="mpxNumA19" min="0" max="0.2" step="0.005" value="0.065" /></div>
+                <input type="range" id="mpxRngA19" min="0" max="0.2" step="0.005" value="0.065" />
+              </div>
+              <div class="mpx-field">
+                <div class="mpx-field-head"><span>Faz (°)</span><input type="number" id="mpxNumP19" min="-180" max="180" step="5" value="0" /></div>
+                <input type="range" id="mpxRngP19" min="-180" max="180" step="5" value="0" />
+              </div>
+              <div class="mpx-field">
+                <div class="mpx-field-head"><span>Frekans (Hz)</span><input type="number" id="mpxNumF19" min="18500" max="19500" step="10" value="19000" /></div>
+                <input type="range" id="mpxRngF19" min="18500" max="19500" step="10" value="19000" />
+              </div>
+            </div>
+
+            <div class="mpx-ctrl-group">
+              <h4><span class="mpx-dot" style="background:var(--mpx-c-sub38)"></span>38 kHz Alt Taşıyıcı &amp; Genel</h4>
+              <div class="mpx-field">
+                <div class="mpx-field-head"><span>38 kHz Genlik</span><input type="number" id="mpxNumA38" min="0" max="1.5" step="0.05" value="1" /></div>
+                <input type="range" id="mpxRngA38" min="0" max="1.5" step="0.05" value="1" />
+              </div>
+              <div class="mpx-field">
+                <div class="mpx-field-head"><span>38 kHz Faz (°)</span><input type="number" id="mpxNumP38" min="-180" max="180" step="5" value="0" /></div>
+                <input type="range" id="mpxRngP38" min="-180" max="180" step="5" value="0" />
+              </div>
+              <div class="mpx-field">
+                <div class="mpx-field-head"><span>MPX Çıkış Kazancı</span><input type="number" id="mpxNumAMpx" min="0.1" max="2" step="0.05" value="1" /></div>
+                <input type="range" id="mpxRngAMpx" min="0.1" max="2" step="0.05" value="1" />
+              </div>
+            </div>
+          </div>
+          <p class="mpx-formula-note">
+            Formül (<code>02 MPX_Generator.xls</code> ile birebir): <code>MPX = A_mpx × [ (L+R)/2 + ((L−R)/2) × S38 + S19 ]</code> • <code>Fs = 380 kHz</code>, <code>N = 380</code> örnek (1,00 ms).
+          </p>
+        </div>
+
+        <div class="mpx-kpi-grid">
+          <div class="mpx-kpi">
+            <div class="mpx-kpi-label">MPX Peak +</div>
+            <div class="mpx-kpi-val" id="mpxKpiPeakPos">+1,0196 V</div>
+            <div class="mpx-kpi-sub" id="mpxKpiPeakPosAt">Örnek #—</div>
+          </div>
+          <div class="mpx-kpi">
+            <div class="mpx-kpi-label">MPX Peak −</div>
+            <div class="mpx-kpi-val" id="mpxKpiPeakNeg">−1,0196 V</div>
+            <div class="mpx-kpi-sub" id="mpxKpiPeakNegAt">Örnek #—</div>
+          </div>
+          <div class="mpx-kpi">
+            <div class="mpx-kpi-label">Peak-to-Peak</div>
+            <div class="mpx-kpi-val" id="mpxKpiVpp">2,0392 Vpp</div>
+            <div class="mpx-kpi-sub">Tepe-tepe genlik</div>
+          </div>
+          <div class="mpx-kpi">
+            <div class="mpx-kpi-label">Örnek / Pencere</div>
+            <div class="mpx-kpi-val" id="mpxKpiWindow">380 / 1,00 ms</div>
+            <div class="mpx-kpi-sub" id="mpxKpiFsLabel">Fs = 380 kHz</div>
+          </div>
+          <div class="mpx-kpi">
+            <div class="mpx-kpi-label">Tepe Durumu</div>
+            <div id="mpxKpiStatus" class="mpx-status-pill mpx-status-ok">NORMAL</div>
+            <div class="mpx-kpi-sub" id="mpxKpiHeadroom">Referans: ±1,065 V</div>
+          </div>
+        </div>
+
+        <div class="mpx-card">
+          <div class="mpx-scope-bar">
+            <div class="mpx-traces" id="mpxTraceToggles">
+              <label class="mpx-trace-chip"><input type="checkbox" data-trace="mpx" checked /><span class="mpx-dot" style="background:var(--mpx-c-mpx)"></span>MPX</label>
+              <label class="mpx-trace-chip"><input type="checkbox" data-trace="mono" checked /><span class="mpx-dot" style="background:var(--mpx-c-mono)"></span>Mono (L+R)/2</label>
+              <label class="mpx-trace-chip"><input type="checkbox" data-trace="side" /><span class="mpx-dot" style="background:var(--mpx-c-side)"></span>Side (L−R)/2</label>
+              <label class="mpx-trace-chip"><input type="checkbox" data-trace="pilot" checked /><span class="mpx-dot" style="background:var(--mpx-c-pilot)"></span>19 kHz Pilot</label>
+              <label class="mpx-trace-chip"><input type="checkbox" data-trace="sub38" /><span class="mpx-dot" style="background:var(--mpx-c-sub38)"></span>38 kHz</label>
+              <label class="mpx-trace-chip"><input type="checkbox" data-trace="left" /><span class="mpx-dot" style="background:var(--mpx-c-left)"></span>Left</label>
+              <label class="mpx-trace-chip"><input type="checkbox" data-trace="right" /><span class="mpx-dot" style="background:var(--mpx-c-right)"></span>Right</label>
+            </div>
+            <div class="mpx-zoom" id="mpxZoomGroup">
+              <span>Yakınlaştır:</span>
+              <button type="button" class="mpx-btn active" data-zoom="1">1 ms</button>
+              <button type="button" class="mpx-btn" data-zoom="0.5">0,5 ms</button>
+              <button type="button" class="mpx-btn" data-zoom="0.2">0,2 ms</button>
+            </div>
+          </div>
+          <div class="mpx-canvas-box">
+            <canvas id="mpxScopeCanvas"></canvas>
+          </div>
+          <div class="mpx-readout" id="mpxHoverReadout">
+            Grafik üzerinde gezinerek örnek bazında anlık gerilim değerlerini görebilirsiniz.
+          </div>
+        </div>
+
+        <div class="mpx-card">
+          <div class="mpx-card-head">
+            <h3>Örnek Tablosu (Excel Sayfa1 Karşılığı)</h3>
+            <button type="button" class="mpx-btn" id="mpxBtnToggleRows">Tüm 380 Satırı Göster</button>
+          </div>
+          <div class="mpx-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Örnek (n)</th>
+                  <th>t (µs)</th>
+                  <th>Left</th>
+                  <th>Right</th>
+                  <th>19 kHz</th>
+                  <th>38 kHz</th>
+                  <th>Mono (L+R)/2</th>
+                  <th>Side (L−R)/2</th>
+                  <th>MPX (V)</th>
+                </tr>
+              </thead>
+              <tbody id="mpxDataTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
     </main>
 
 
@@ -8890,6 +9376,394 @@
 
     })();
   </script>
+
+  <script>
+  (function () {
+    var root = document.getElementById('view-mpx');
+    if (!root) return;
+
+    var FS = 380000;
+    var N = 380;
+    var DEG = Math.PI / 180;
+
+    var DEFAULTS = {
+      fL: 1000, aL: 1.0, pL: 0,
+      fR: 1000, aR: 0.0, pR: 0,
+      f19: 19000, a19: 0.065, p19: 0,
+      f38: 38000, a38: 1.0, p38: 0,
+      aMpx: 1.0
+    };
+
+    var PRESETS = {
+      excel: Object.assign({}, DEFAULTS),
+      ronly: Object.assign({}, DEFAULTS, { aL: 0.0, aR: 1.0 }),
+      mono: Object.assign({}, DEFAULTS, { aL: 1.0, aR: 1.0 }),
+      antiphase: Object.assign({}, DEFAULTS, { aL: 1.0, aR: 1.0, pR: 180 }),
+      pilot90: Object.assign({}, DEFAULTS, { p19: 90 }),
+      sub45: Object.assign({}, DEFAULTS, { p38: 45 })
+    };
+
+    var state = Object.assign({}, DEFAULTS, {
+      zoom: 1,
+      showAllRows: false,
+      traces: { mpx: true, mono: true, side: false, pilot: true, sub38: false, left: false, right: false },
+      samples: [],
+      hoverIndex: null
+    });
+
+    var pairs = [
+      ['fL', 'mpxNumFL', 'mpxRngFL'],
+      ['aL', 'mpxNumAL', 'mpxRngAL'],
+      ['pL', 'mpxNumPL', 'mpxRngPL'],
+      ['fR', 'mpxNumFR', 'mpxRngFR'],
+      ['aR', 'mpxNumAR', 'mpxRngAR'],
+      ['pR', 'mpxNumPR', 'mpxRngPR'],
+      ['f19', 'mpxNumF19', 'mpxRngF19'],
+      ['a19', 'mpxNumA19', 'mpxRngA19'],
+      ['p19', 'mpxNumP19', 'mpxRngP19'],
+      ['a38', 'mpxNumA38', 'mpxRngA38'],
+      ['p38', 'mpxNumP38', 'mpxRngP38'],
+      ['aMpx', 'mpxNumAMpx', 'mpxRngAMpx']
+    ];
+
+    var canvas = document.getElementById('mpxScopeCanvas');
+    var ctx = canvas.getContext('2d');
+    var hoverReadout = document.getElementById('mpxHoverReadout');
+    var tbody = document.getElementById('mpxDataTbody');
+
+    function fmt(v, d) {
+      d = d === undefined ? 4 : d;
+      return (v >= 0 ? '' : '−') + Math.abs(v).toFixed(d).replace('.', ',');
+    }
+    function fmtSigned(v, d) {
+      d = d === undefined ? 4 : d;
+      return (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(d).replace('.', ',');
+    }
+    function cssVar(name) {
+      return getComputedStyle(root).getPropertyValue(name).trim();
+    }
+
+    function syncInputs() {
+      for (var i = 0; i < pairs.length; i++) {
+        var k = pairs[i][0];
+        document.getElementById(pairs[i][1]).value = state[k];
+        document.getElementById(pairs[i][2]).value = state[k];
+      }
+    }
+
+    function compute() {
+      var arr = [];
+      var maxP = -Infinity, maxIdx = 0;
+      var minP = Infinity, minIdx = 0;
+
+      for (var n = 0; n < N; n++) {
+        var t = n / FS;
+        var left = state.aL * Math.sin(2 * Math.PI * state.fL * t + state.pL * DEG);
+        var right = state.aR * Math.sin(2 * Math.PI * state.fR * t + state.pR * DEG);
+        var pilot = state.a19 * Math.sin(2 * Math.PI * state.f19 * t + state.p19 * DEG);
+        var sub38 = state.a38 * Math.sin(2 * Math.PI * state.f38 * t + state.p38 * DEG);
+        var mono = (left + right) / 2;
+        var side = (left - right) / 2;
+        var mpx = state.aMpx * (mono + side * sub38 + pilot);
+
+        if (mpx > maxP) { maxP = mpx; maxIdx = n; }
+        if (mpx < minP) { minP = mpx; minIdx = n; }
+        arr.push({ n: n, us: t * 1e6, left: left, right: right, pilot: pilot, sub38: sub38, mono: mono, side: side, mpx: mpx });
+      }
+      state.samples = arr;
+
+      document.getElementById('mpxKpiPeakPos').textContent = fmtSigned(maxP, 4) + ' V';
+      document.getElementById('mpxKpiPeakPosAt').textContent = 'Örnek #' + maxIdx + ' (' + (maxIdx / FS * 1000).toFixed(3).replace('.', ',') + ' ms)';
+      document.getElementById('mpxKpiPeakNeg').textContent = fmtSigned(minP, 4) + ' V';
+      document.getElementById('mpxKpiPeakNegAt').textContent = 'Örnek #' + minIdx + ' (' + (minIdx / FS * 1000).toFixed(3).replace('.', ',') + ' ms)';
+      document.getElementById('mpxKpiVpp').textContent = fmt(maxP - minP, 4) + ' Vpp';
+      document.getElementById('mpxKpiWindow').textContent = N + ' / ' + (N / FS * 1000).toFixed(2).replace('.', ',') + ' ms';
+      document.getElementById('mpxKpiFsLabel').textContent = 'Fs = ' + (FS / 1000) + ' kHz';
+
+      var absMax = Math.max(Math.abs(maxP), Math.abs(minP));
+      var statusEl = document.getElementById('mpxKpiStatus');
+      var headEl = document.getElementById('mpxKpiHeadroom');
+      var ref = 1.065;
+      if (absMax <= ref) {
+        statusEl.textContent = 'NORMAL';
+        statusEl.className = 'mpx-status-pill mpx-status-ok';
+        headEl.textContent = 'Marj: +' + fmt(ref - absMax, 3) + ' V (Ref ±1,065 V)';
+      } else if (absMax <= 1.25) {
+        statusEl.textContent = 'YÜKSEK TEPE';
+        statusEl.className = 'mpx-status-pill mpx-status-warn';
+        headEl.textContent = 'Referansı ' + fmt(absMax - ref, 3) + ' V aştı';
+      } else {
+        statusEl.textContent = 'AŞIRI / CLIPPING';
+        statusEl.className = 'mpx-status-pill mpx-status-bad';
+        headEl.textContent = 'Kritik aşım: +' + fmt(absMax - ref, 3) + ' V';
+      }
+    }
+
+    function drawScope() {
+      var rect = canvas.parentElement.getBoundingClientRect();
+      if (rect.width < 20 || rect.height < 20) return;
+      var dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.floor(rect.width * dpr);
+      canvas.height = Math.floor(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      var w = rect.width, h = rect.height;
+      var padL = 48, padR = 14, padT = 14, padB = 26;
+      var pw = w - padL - padR, ph = h - padT - padB;
+      ctx.clearRect(0, 0, w, h);
+
+      var visibleCount = Math.max(10, Math.round(N * state.zoom));
+      var data = state.samples.slice(0, visibleCount);
+      var yMax = 1.15;
+      for (var i = 0; i < data.length; i++) {
+        var s = data[i];
+        if (state.traces.mpx) yMax = Math.max(yMax, Math.abs(s.mpx));
+        if (state.traces.left) yMax = Math.max(yMax, Math.abs(s.left));
+        if (state.traces.right) yMax = Math.max(yMax, Math.abs(s.right));
+        if (state.traces.sub38) yMax = Math.max(yMax, Math.abs(s.sub38));
+      }
+      yMax = Math.ceil(yMax * 4) / 4;
+
+      var toX = function (idx) { return padL + (idx / (visibleCount - 1)) * pw; };
+      var toY = function (val) { return padT + ph / 2 - (val / yMax) * (ph / 2); };
+
+      var gridColor = cssVar('--mpx-border') || '#cbd5e1';
+      var textColor = cssVar('--mpx-muted') || '#64748b';
+
+      ctx.font = '11px Inter, sans-serif';
+      ctx.fillStyle = textColor;
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.lineWidth = 1;
+
+      for (var g = -4; g <= 4; g++) {
+        var val = (yMax * g) / 4;
+        var y = toY(val);
+        ctx.beginPath();
+        ctx.strokeStyle = g === 0 ? textColor : gridColor;
+        ctx.globalAlpha = g === 0 ? 0.55 : 0.7;
+        ctx.moveTo(padL, y);
+        ctx.lineTo(padL + pw, y);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+        if (g % 2 === 0) {
+          ctx.fillText(val.toFixed(2).replace('.', ',') + 'V', padL - 6, y);
+        }
+      }
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      for (var t = 0; t <= 5; t++) {
+        var idx = Math.round(((visibleCount - 1) * t) / 5);
+        var x = toX(idx);
+        ctx.beginPath();
+        ctx.strokeStyle = gridColor;
+        ctx.globalAlpha = 0.6;
+        ctx.moveTo(x, padT);
+        ctx.lineTo(x, padT + ph);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+        ctx.fillText((idx / FS * 1000).toFixed(2).replace('.', ',') + ' ms', x, padT + ph + 6);
+      }
+
+      var defs = [
+        ['sub38', '--mpx-c-sub38', 1.1, 0.55],
+        ['left', '--mpx-c-left', 1.3, 0.75],
+        ['right', '--mpx-c-right', 1.3, 0.75],
+        ['side', '--mpx-c-side', 1.6, 0.9],
+        ['mono', '--mpx-c-mono', 1.8, 0.95],
+        ['pilot', '--mpx-c-pilot', 1.6, 0.95],
+        ['mpx', '--mpx-c-mpx', 2.2, 1.0]
+      ];
+      for (var d = 0; d < defs.length; d++) {
+        var key = defs[d][0];
+        if (!state.traces[key]) continue;
+        ctx.beginPath();
+        ctx.strokeStyle = cssVar(defs[d][1]) || '#0d9488';
+        ctx.lineWidth = defs[d][2];
+        ctx.globalAlpha = defs[d][3];
+        for (var j = 0; j < data.length; j++) {
+          var px = toX(j), py = toY(data[j][key]);
+          if (j === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+
+      if (state.hoverIndex !== null && state.hoverIndex < data.length) {
+        var hs = data[state.hoverIndex];
+        var hx = toX(state.hoverIndex);
+        ctx.beginPath();
+        ctx.strokeStyle = cssVar('--mpx-accent') || '#0f766e';
+        ctx.setLineDash([4, 3]);
+        ctx.lineWidth = 1.2;
+        ctx.moveTo(hx, padT);
+        ctx.lineTo(hx, padT + ph);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        if (state.traces.mpx) {
+          ctx.beginPath();
+          ctx.fillStyle = cssVar('--mpx-c-mpx') || '#0d9488';
+          ctx.arc(hx, toY(hs.mpx), 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    function renderTable() {
+      var limit = state.showAllRows ? state.samples.length : 25;
+      var html = '';
+      for (var i = 0; i < limit; i++) {
+        var s = state.samples[i];
+        html += '<tr>' +
+          '<td>' + s.n + '</td>' +
+          '<td>' + s.us.toFixed(2).replace('.', ',') + '</td>' +
+          '<td>' + fmt(s.left, 4) + '</td>' +
+          '<td>' + fmt(s.right, 4) + '</td>' +
+          '<td>' + fmt(s.pilot, 4) + '</td>' +
+          '<td>' + fmt(s.sub38, 4) + '</td>' +
+          '<td>' + fmt(s.mono, 4) + '</td>' +
+          '<td>' + fmt(s.side, 4) + '</td>' +
+          '<td style="font-weight:700;color:var(--mpx-c-mpx)">' + fmt(s.mpx, 4) + '</td>' +
+          '</tr>';
+      }
+      tbody.innerHTML = html;
+      document.getElementById('mpxBtnToggleRows').textContent = state.showAllRows
+        ? 'İlk 25 Satırı Göster'
+        : 'Tüm 380 Satırı Göster';
+    }
+
+    function updateAll() {
+      compute();
+      drawScope();
+      renderTable();
+    }
+
+    function resetAll() {
+      Object.assign(state, DEFAULTS, { zoom: 1, hoverIndex: null });
+      syncInputs();
+      var presetBtns = root.querySelectorAll('.mpx-preset');
+      for (var i = 0; i < presetBtns.length; i++) presetBtns[i].classList.toggle('active', presetBtns[i].dataset.preset === 'excel');
+      var zoomBtns = document.querySelectorAll('#mpxZoomGroup button');
+      for (var z = 0; z < zoomBtns.length; z++) zoomBtns[z].classList.toggle('active', zoomBtns[z].dataset.zoom === '1');
+      updateAll();
+    }
+
+    window.mpxUpdateAll = updateAll;
+    window.mpxReset = resetAll;
+
+    for (var p = 0; p < pairs.length; p++) {
+      (function (k, numId, rngId) {
+        var numEl = document.getElementById(numId);
+        var rngEl = document.getElementById(rngId);
+        var onChange = function (val) {
+          var v = parseFloat(val);
+          if (isNaN(v)) return;
+          state[k] = v;
+          numEl.value = v;
+          rngEl.value = v;
+          var pbtns = root.querySelectorAll('.mpx-preset');
+          for (var i = 0; i < pbtns.length; i++) pbtns[i].classList.remove('active');
+          updateAll();
+        };
+        numEl.addEventListener('input', function (e) { onChange(e.target.value); });
+        rngEl.addEventListener('input', function (e) { onChange(e.target.value); });
+      })(pairs[p][0], pairs[p][1], pairs[p][2]);
+    }
+
+    document.getElementById('mpxPresetBar').addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-preset]');
+      if (!btn || !PRESETS[btn.dataset.preset]) return;
+      Object.assign(state, PRESETS[btn.dataset.preset]);
+      syncInputs();
+      var pbtns = root.querySelectorAll('.mpx-preset');
+      for (var i = 0; i < pbtns.length; i++) pbtns[i].classList.remove('active');
+      btn.classList.add('active');
+      updateAll();
+    });
+
+    document.getElementById('mpxTraceToggles').addEventListener('change', function (e) {
+      if (e.target.dataset.trace) {
+        state.traces[e.target.dataset.trace] = e.target.checked;
+        drawScope();
+      }
+    });
+
+    document.getElementById('mpxZoomGroup').addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-zoom]');
+      if (!btn) return;
+      state.zoom = parseFloat(btn.dataset.zoom);
+      var zbtns = document.querySelectorAll('#mpxZoomGroup button');
+      for (var i = 0; i < zbtns.length; i++) zbtns[i].classList.remove('active');
+      btn.classList.add('active');
+      state.hoverIndex = null;
+      drawScope();
+    });
+
+    document.getElementById('mpxBtnToggleRows').addEventListener('click', function () {
+      state.showAllRows = !state.showAllRows;
+      renderTable();
+    });
+
+    document.getElementById('mpxBtnReset').addEventListener('click', resetAll);
+
+    document.getElementById('mpxBtnCsv').addEventListener('click', function () {
+      var header = 'n,t_us,Left,Right,Pilot_19kHz,Sub_38kHz,Mono,Side,MPX\n';
+      var rows = state.samples.map(function (s) {
+        return s.n + ',' + s.us.toFixed(3) + ',' + s.left.toFixed(6) + ',' + s.right.toFixed(6) + ',' +
+          s.pilot.toFixed(6) + ',' + s.sub38.toFixed(6) + ',' + s.mono.toFixed(6) + ',' + s.side.toFixed(6) + ',' + s.mpx.toFixed(6);
+      }).join('\n');
+      var blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'mpx_generator_ornek.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    canvas.addEventListener('mousemove', function (e) {
+      var rect = canvas.getBoundingClientRect();
+      var padL = 48, padR = 14;
+      var pw = rect.width - padL - padR;
+      var x = e.clientX - rect.left - padL;
+      var visibleCount = Math.max(10, Math.round(N * state.zoom));
+      if (x < 0 || x > pw) { state.hoverIndex = null; drawScope(); return; }
+      var idx = Math.min(visibleCount - 1, Math.max(0, Math.round((x / pw) * (visibleCount - 1))));
+      state.hoverIndex = idx;
+      var s = state.samples[idx];
+      hoverReadout.innerHTML =
+        '<span><strong>n=' + s.n + '</strong> (' + s.us.toFixed(1).replace('.', ',') + ' µs)</span>' +
+        '<span style="color:var(--mpx-c-mpx)"><strong>MPX:</strong> ' + fmtSigned(s.mpx, 4) + ' V</span>' +
+        '<span style="color:var(--mpx-c-mono)"><strong>Mono:</strong> ' + fmtSigned(s.mono, 4) + ' V</span>' +
+        '<span style="color:var(--mpx-c-side)"><strong>Side:</strong> ' + fmtSigned(s.side, 4) + ' V</span>' +
+        '<span style="color:var(--mpx-c-pilot)"><strong>19k:</strong> ' + fmtSigned(s.pilot, 4) + ' V</span>';
+      drawScope();
+    });
+
+    canvas.addEventListener('mouseleave', function () {
+      state.hoverIndex = null;
+      hoverReadout.textContent = 'Grafik üzerinde gezinerek örnek bazında anlık gerilim değerlerini görebilirsiniz.';
+      drawScope();
+    });
+
+    window.addEventListener('resize', drawScope);
+
+    // Watch body.dark-mode toggle so canvas repaints with dark colors
+    if (window.MutationObserver) {
+      new MutationObserver(function () {
+        if (root.classList.contains('active')) drawScope();
+      }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    }
+
+    syncInputs();
+    updateAll();
+  })();
+  </script>
+
 </body>
 
 </html>
