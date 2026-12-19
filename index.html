@@ -2318,8 +2318,8 @@
     /* ==================== /RTÜK / BTK ==================== */
 
   
-    /* === 18. FM Stereo MPX Dalga Üreteci === */
-    #view-mpx {
+    /* === FM Stereo MPX Dalga Üreteci (FM Sapma Alt Sekmesi İçi) === */
+    #mpx-gen-wrap {
       --mpx-surface: #ffffff;
       --mpx-surface-2: #f8fafc;
       --mpx-border: #e2e8f0;
@@ -2340,8 +2340,9 @@
       --mpx-warn-fg: #b45309;
       --mpx-bad-bg: #fee2e2;
       --mpx-bad-fg: #b91c1c;
+      margin-top: 12px;
     }
-    body.dark-mode #view-mpx {
+    body.dark-mode #mpx-gen-wrap {
       --mpx-surface: #1e293b;
       --mpx-surface-2: #0f172a;
       --mpx-border: #334155;
@@ -2363,7 +2364,21 @@
       --mpx-bad-bg: rgba(185, 28, 28, 0.28);
       --mpx-bad-fg: #f87171;
     }
-    #view-mpx .mpx-card {
+    #mpx-gen-wrap .mpx-section-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      background: var(--mpx-accent-soft);
+      color: var(--mpx-accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    #mpx-gen-wrap .mpx-card {
       background: var(--mpx-surface);
       border: 1px solid var(--mpx-border);
       border-radius: 14px;
@@ -2371,7 +2386,7 @@
       margin-bottom: 12px;
       color: var(--mpx-text);
     }
-    #view-mpx .mpx-card-head {
+    #mpx-gen-wrap .mpx-card-head {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -2379,20 +2394,16 @@
       gap: 8px;
       margin-bottom: 10px;
     }
-    #view-mpx .mpx-card-head h3 {
+    #mpx-gen-wrap .mpx-card-head h3 {
       margin: 0;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--mpx-text);
     }
-    #view-mpx .mpx-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    #view-mpx .mpx-btn {
+    #mpx-gen-wrap .mpx-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    #mpx-gen-wrap .mpx-btn {
       font-family: inherit;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       padding: 6px 10px;
       border-radius: 8px;
@@ -2401,57 +2412,53 @@
       color: var(--mpx-text);
       cursor: pointer;
     }
-    #view-mpx .mpx-btn:hover,
-    #view-mpx .mpx-btn.active {
+    #mpx-gen-wrap .mpx-btn:hover,
+    #mpx-gen-wrap .mpx-btn.active {
       border-color: var(--mpx-accent);
       background: var(--mpx-accent-soft);
       color: var(--mpx-accent);
     }
-    #view-mpx .mpx-btn-primary {
+    #mpx-gen-wrap .mpx-btn-primary {
       background: var(--mpx-accent);
       border-color: var(--mpx-accent);
       color: #ffffff;
     }
-    #view-mpx .mpx-btn-primary:hover {
+    #mpx-gen-wrap .mpx-btn-primary:hover {
       background: var(--mpx-accent);
       color: #ffffff;
       opacity: 0.92;
     }
-    #view-mpx .mpx-presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    #view-mpx .mpx-controls-grid {
+    #mpx-gen-wrap .mpx-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+    #mpx-gen-wrap .mpx-controls-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 10px;
     }
-    #view-mpx .mpx-ctrl-group {
+    #mpx-gen-wrap .mpx-ctrl-group {
       background: var(--mpx-surface-2);
       border: 1px solid var(--mpx-border);
       border-radius: 10px;
       padding: 10px;
     }
-    #view-mpx .mpx-ctrl-group h4 {
+    #mpx-gen-wrap .mpx-ctrl-group h4 {
       margin: 0 0 8px 0;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 700;
       color: var(--mpx-text);
       display: flex;
       align-items: center;
       gap: 6px;
     }
-    #view-mpx .mpx-dot {
+    #mpx-gen-wrap .mpx-dot {
       width: 9px;
       height: 9px;
       border-radius: 50%;
       display: inline-block;
       flex-shrink: 0;
     }
-    #view-mpx .mpx-field { margin-bottom: 8px; }
-    #view-mpx .mpx-field:last-child { margin-bottom: 0; }
-    #view-mpx .mpx-field-head {
+    #mpx-gen-wrap .mpx-field { margin-bottom: 8px; }
+    #mpx-gen-wrap .mpx-field:last-child { margin-bottom: 0; }
+    #mpx-gen-wrap .mpx-field-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -2459,7 +2466,7 @@
       color: var(--mpx-muted);
       margin-bottom: 3px;
     }
-    #view-mpx .mpx-field-head input[type="number"] {
+    #mpx-gen-wrap .mpx-field-head input[type="number"] {
       width: 76px !important;
       padding: 3px 6px !important;
       margin: 0 !important;
@@ -2471,55 +2478,51 @@
       font-weight: 700;
       text-align: right;
     }
-    #view-mpx input[type="range"] {
+    #mpx-gen-wrap input[type="range"] {
       width: 100%;
       margin: 0;
       accent-color: var(--mpx-accent);
       cursor: pointer;
     }
-    #view-mpx .mpx-kpi-grid {
+    #mpx-gen-wrap .mpx-kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(122px, 1fr));
       gap: 8px;
       margin-bottom: 12px;
     }
-    #view-mpx .mpx-kpi {
+    #mpx-gen-wrap .mpx-kpi {
       background: var(--mpx-surface);
       border: 1px solid var(--mpx-border);
       border-radius: 12px;
       padding: 10px 11px;
     }
-    #view-mpx .mpx-kpi-label {
-      font-size: 0.68rem;
+    #mpx-gen-wrap .mpx-kpi-label {
+      font-size: 0.67rem;
       font-weight: 700;
       color: var(--mpx-muted);
       text-transform: uppercase;
       letter-spacing: 0.03em;
     }
-    #view-mpx .mpx-kpi-val {
-      font-size: 1.08rem;
+    #mpx-gen-wrap .mpx-kpi-val {
+      font-size: 1.04rem;
       font-weight: 800;
       color: var(--mpx-text);
       margin-top: 2px;
       font-variant-numeric: tabular-nums;
     }
-    #view-mpx .mpx-kpi-sub {
-      font-size: 0.69rem;
-      color: var(--mpx-muted);
-      margin-top: 2px;
-    }
-    #view-mpx .mpx-status-pill {
+    #mpx-gen-wrap .mpx-kpi-sub { font-size: 0.68rem; color: var(--mpx-muted); margin-top: 2px; }
+    #mpx-gen-wrap .mpx-status-pill {
       display: inline-block;
       margin-top: 4px;
       padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 800;
     }
-    #view-mpx .mpx-status-ok { background: var(--mpx-ok-bg); color: var(--mpx-ok-fg); }
-    #view-mpx .mpx-status-warn { background: var(--mpx-warn-bg); color: var(--mpx-warn-fg); }
-    #view-mpx .mpx-status-bad { background: var(--mpx-bad-bg); color: var(--mpx-bad-fg); }
-    #view-mpx .mpx-scope-bar {
+    #mpx-gen-wrap .mpx-status-ok { background: var(--mpx-ok-bg); color: var(--mpx-ok-fg); }
+    #mpx-gen-wrap .mpx-status-warn { background: var(--mpx-warn-bg); color: var(--mpx-warn-fg); }
+    #mpx-gen-wrap .mpx-status-bad { background: var(--mpx-bad-bg); color: var(--mpx-bad-fg); }
+    #mpx-gen-wrap .mpx-scope-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -2527,12 +2530,8 @@
       gap: 8px;
       margin-bottom: 8px;
     }
-    #view-mpx .mpx-traces {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    #view-mpx .mpx-trace-chip {
+    #mpx-gen-wrap .mpx-traces { display: flex; flex-wrap: wrap; gap: 6px; }
+    #mpx-gen-wrap .mpx-trace-chip {
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -2546,31 +2545,20 @@
       cursor: pointer;
       user-select: none;
     }
-    #view-mpx .mpx-trace-chip input { margin: 0; accent-color: var(--mpx-accent); width: auto !important; }
-    #view-mpx .mpx-zoom {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 0.72rem;
-      color: var(--mpx-muted);
-    }
-    #view-mpx .mpx-zoom .mpx-btn { padding: 4px 8px; font-size: 0.71rem; }
-    #view-mpx .mpx-canvas-box {
+    #mpx-gen-wrap .mpx-trace-chip input { margin: 0; accent-color: var(--mpx-accent); width: auto !important; }
+    #mpx-gen-wrap .mpx-zoom { display: flex; align-items: center; gap: 4px; font-size: 0.72rem; color: var(--mpx-muted); }
+    #mpx-gen-wrap .mpx-zoom .mpx-btn { padding: 4px 8px; font-size: 0.71rem; }
+    #mpx-gen-wrap .mpx-canvas-box {
       position: relative;
       width: 100%;
-      height: 290px;
+      height: 280px;
       border-radius: 10px;
       overflow: hidden;
       border: 1px solid var(--mpx-border);
       background: var(--mpx-surface-2);
     }
-    #view-mpx canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-      cursor: crosshair;
-    }
-    #view-mpx .mpx-readout {
+    #mpx-gen-wrap canvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
+    #mpx-gen-wrap .mpx-readout {
       margin-top: 7px;
       font-size: 0.74rem;
       color: var(--mpx-muted);
@@ -2580,39 +2568,35 @@
       font-variant-numeric: tabular-nums;
       min-height: 1.2em;
     }
-    #view-mpx .mpx-table-wrap {
+    #mpx-gen-wrap .mpx-table-wrap {
       overflow-x: auto;
-      max-height: 280px;
+      max-height: 270px;
       border: 1px solid var(--mpx-border);
       border-radius: 10px;
     }
-    #view-mpx table {
+    #mpx-gen-wrap table {
       width: 100%;
       border-collapse: collapse;
       font-size: 0.74rem;
       font-variant-numeric: tabular-nums;
       color: var(--mpx-text);
     }
-    #view-mpx th, #view-mpx td {
+    #mpx-gen-wrap th, #mpx-gen-wrap td {
       padding: 6px 8px;
       text-align: right;
       border-bottom: 1px solid var(--mpx-border);
       white-space: nowrap;
     }
-    #view-mpx th:first-child, #view-mpx td:first-child { text-align: left; }
-    #view-mpx thead th {
+    #mpx-gen-wrap th:first-child, #mpx-gen-wrap td:first-child { text-align: left; }
+    #mpx-gen-wrap thead th {
       position: sticky;
       top: 0;
       background: var(--mpx-surface-2);
       color: var(--mpx-muted);
       font-weight: 700;
     }
-    #view-mpx .mpx-formula-note {
-      font-size: 0.72rem;
-      color: var(--mpx-muted);
-      margin: 8px 0 0 0;
-    }
-    #view-mpx code {
+    #mpx-gen-wrap .mpx-formula-note { font-size: 0.72rem; color: var(--mpx-muted); margin: 8px 0 0 0; }
+    #mpx-gen-wrap code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.71rem;
       background: var(--mpx-surface-2);
@@ -2621,7 +2605,7 @@
       border: 1px solid var(--mpx-border);
     }
     @media (max-width: 600px) {
-      #view-mpx .mpx-canvas-box { height: 240px; }
+      #mpx-gen-wrap .mpx-canvas-box { height: 235px; }
     }
 
   </style>
@@ -2638,7 +2622,7 @@
 
     window.PAGE_META = {
 
-      "view-home":  { title: "TRT Saha Paneli", sub: "Verici İşletmeleri • 18 Modül • V13" },
+      "view-home":  { title: "TRT Saha Paneli", sub: "Verici İşletmeleri • 17 Modül • V13" },
 
       "view-rf":    { title: "Anten ve RF Kapsama", sub: "FSPL • Güç • Kablo • ERP • Kanal" },
 
@@ -2660,8 +2644,7 @@
 
       "view-note":  { title: "Saha Bakım / Arıza Notu", sub: "Şablon & Hızlı Paylaşım" },
 
-      "view-klima": { title: "Klima BTU & Elektrik", sub: "Alan • BTU • kW • Kablo • Sigorta" },
-      "view-mpx":   { title: "FM Stereo MPX Dalga Üreteci", sub: "Osiloskop • 19/38 kHz Faz • Peak Kontrolü" }
+      "view-klima": { title: "Klima BTU & Elektrik", sub: "Alan • BTU • kW • Kablo • Sigorta" }
 
     };
 
@@ -3180,7 +3163,6 @@
       else if (pageId === "view-klima") { window.calcKlimaFromArea(); window.calcKlimaFromBtu(); }
 
       else if (pageId === "view-note") window.buildFieldNote();
-      if (pageId === "view-mpx" && typeof window.mpxReset === "function") window.mpxReset();
 
     };
 
@@ -3312,7 +3294,7 @@
 
       }
 
-      var ids = ["view-home", "view-rf", "view-emr", "view-im", "view-komp", "view-elek", "view-sont", "view-conv", "view-gen", "view-rds", "view-klima", "view-note", "view-mpx"];
+      var ids = ["view-home", "view-rf", "view-emr", "view-im", "view-komp", "view-elek", "view-sont", "view-conv", "view-gen", "view-rds", "view-klima", "view-note"];
 
       for (var i = 0; i < ids.length; i++) {
 
@@ -3344,7 +3326,7 @@
 
         "view-home": "nav-home",
 
-        "view-rf": "nav-rf", "view-emr": "nav-rf", "view-im": "nav-rf", "view-rds": "nav-rf", "view-mpx": "nav-rf",
+        "view-rf": "nav-rf", "view-emr": "nav-rf", "view-im": "nav-rf", "view-rds": "nav-rf",
 
         "view-elek": "nav-elek", "view-komp": "nav-elek", "view-sont": "nav-elek", "view-gen": "nav-elek", "view-conv": "nav-elek", "view-klima": "nav-elek",
 
@@ -3360,7 +3342,6 @@
 
 
 
-      if (pageId === "view-mpx" && typeof window.mpxUpdateAll === "function") { setTimeout(window.mpxUpdateAll, 30); }
       try { window.scrollTo(0, 0); } catch (e) {}
 
       if (!skipPersist) window.saveFieldState();
@@ -3434,6 +3415,7 @@
       for (var j = 0; j < btns.length; j++) document.getElementById(btns[j]).className = (btns[j] === btnId) ? "sub-btn active" : "sub-btn";
 
       if (panelId === "sub-coax") window.calcCoaxLoss();
+      if (panelId === "sub-dev" && typeof window.mpxUpdateAll === "function") setTimeout(window.mpxUpdateAll, 30);
 
       if (panelId === "sub-erp") window.calcErpEirp();
 
@@ -6265,7 +6247,7 @@
 
           <div id="topBarTitle" class="topbar-title">TRT Saha Paneli</div>
 
-          <div id="topBarSub" class="topbar-sub">Verici İşletmeleri • 18 Modül</div>
+          <div id="topBarSub" class="topbar-sub">Verici İşletmeleri • 17 Modül</div>
 
         </div>
 
@@ -6436,7 +6418,6 @@
           <div class="menu-list">
 
             <button type="button" class="menu-item" onclick="window.showPage('view-note')"><div class="menu-left"><div class="menu-icon-box ic-slate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></div><div class="menu-text"><div class="menu-title"><span class="menu-num-pill">17</span> Saha Notları</div><div class="menu-sub">Şablon, kopyala, WhatsApp ve e-posta paylaşım altyapısı</div></div></div><svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
-            <button type="button" class="menu-item" onclick="window.showPage('view-mpx')"><div class="menu-left"><div class="menu-icon-box ic-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M2 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0 2 2 2 0"></path></svg></div><div class="menu-text"><div class="menu-title"><span class="menu-num-pill">18</span> FM Stereo MPX Dalga Üreteci</div><div class="menu-sub">Canlı osiloskop, 19/38 kHz faz simülasyonu ve MPX Peak hesaplayıcı</div></div></div><svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
 
           </div>
 
@@ -6737,6 +6718,185 @@
             <button type="button" class="transfer-btn" onclick="window.transferFmDevToNote()">FM Sapma Bilgisini Saha Notuna Aktar</button>
 
           </div>
+
+          <div id="mpx-gen-wrap">
+            <div class="mpx-section-banner">
+              <span>FM Stereo MPX Dalga Üreteci &amp; Osiloskop</span>
+              <span style="font-weight:600;font-size:0.72rem;">02 MPX_Generator.xls • Fs = 380 kHz</span>
+            </div>
+
+            <div class="mpx-card">
+              <div class="mpx-card-head">
+                <h3>Hızlı Test Senaryoları</h3>
+                <div class="mpx-actions">
+                  <button type="button" class="mpx-btn" id="mpxBtnReset">Varsayılana Dön</button>
+                  <button type="button" class="mpx-btn mpx-btn-primary" id="mpxBtnCsv">CSV İndir</button>
+                </div>
+              </div>
+              <div class="mpx-presets" id="mpxPresetBar">
+                <button type="button" class="mpx-btn mpx-preset active" data-preset="excel">Excel Varsayılan (L-Only)</button>
+                <button type="button" class="mpx-btn mpx-preset" data-preset="ronly">Sadece Sağ (R-Only)</button>
+                <button type="button" class="mpx-btn mpx-preset" data-preset="mono">Mono (L = R)</button>
+                <button type="button" class="mpx-btn mpx-preset" data-preset="antiphase">Anti-Faz (L = -R)</button>
+                <button type="button" class="mpx-btn mpx-preset" data-preset="pilot90">Pilot Faz Hatası (+90°)</button>
+                <button type="button" class="mpx-btn mpx-preset" data-preset="sub45">38 kHz Faz Kayması (+45°)</button>
+              </div>
+            </div>
+
+            <div class="mpx-card">
+              <div class="mpx-card-head">
+                <h3>Sinyal Parametreleri (Değerleri Buradan Değiştirin)</h3>
+              </div>
+              <div class="mpx-controls-grid">
+                <div class="mpx-ctrl-group">
+                  <h4><span class="mpx-dot" style="background:var(--mpx-c-left)"></span>Left (Sol Kanal)</h4>
+                  <div class="mpx-field">
+                    <div class="mpx-field-head"><span>Frekans (Hz)</span><input type="number" id="mpxNumFL" min="100" max="15000" step="100" value="1000" /></div>
+                    <input type="range" id="mpxRngFL" min="100" max="15000" step="100" value="1000" />
+                  </div>
+                  <div class="mpx-field">
+                    <div class="mpx-field-head"><span>Genlik (V)</span><input type="number" id="mpxNumAL" min="0" max="1.5" step="0.05" value="1" /></div>
+                    <input type="range" id="mpxRngAL" min="0" max="1.5" step="0.05" value="1" />
+                  </div>
+                  <div class="mpx-field">
+                    <div class="mpx-field-head"><span>Faz (°)</span><input type="number" id="mpxNumPL" min="-180" max="180" step="5" value="0" /></div>
+                    <input type="range" id="mpxRngPL" min="-180" max="180" step="5" value="0" />
+                  </div>
+                </div>
+
+                <div class="mpx-ctrl-group">
+                  <h4><span class="mpx-dot" style="background:var(--mpx-c-right)"></span>Right (Sağ Kanal)</h4>
+                  <div class="mpx-field">
+                    <div class="mpx-field-head"><span>Frekans (Hz)</span><input type="number" id="mpxNumFR" min="100" max="15000" step="100" value="1000" /></div>
+                    <input type="range" id="mpxRngFR" min="100" max="15000" step="100" value="1000" />
+                  </div>
+                  <div class="mpx-field">
+                    <div class="mpx-field-head"><span>Genlik (V)</span><input type="number" id="mpxNumAR" min="0" max="1.5" step="0.05" value="0" /></div>
+                    <input type="range" id="mpxRngAR" min="0" max="1.5" step="0.05" value="0" />
+                  </div>
+                  <div class="mpx-field">
+                    <div class="mpx-field-head"><span>Faz (°)</span><input type="number" id="mpxNumPR" min="-180" max="180" step="5" value="0" /></div>
+                    <input type="range" id="mpxRngPR" min="-180" max="180" step="5" value="0" />
+                  </div>
+                </div>
+
+                <div class="mpx-ctrl-group">
+                  <h4><span class="mpx-dot" style="background:var(--mpx-c-pilot)"></span>19 kHz Pilot Tonu</h4>
+                  <div class="mpx-field">
+                    <div class="mpx-field-head"><span>Genlik (V)</span><input type="number" id="mpxNumA19" min="0" max="0.2" step="0.005" value="0.065" /></div>
+                    <input type="range" id="mpxRngA19" min="0" max="0.2" step="0.005" value="0.065" />
+                  </div>
+                  <div class="mpx-field">
+                    <div class="mpx-field-head"><span>Faz (°)</span><input type="number" id="mpxNumP19" min="-180" max="180" step="5" value="0" /></div>
+                    <input type="range" id="mpxRngP19" min="-180" max="180" step="5" value="0" />
+                  </div>
+                  <div class="mpx-field">
+                    <div class="mpx-field-head"><span>Frekans (Hz)</span><input type="number" id="mpxNumF19" min="18500" max="19500" step="10" value="19000" /></div>
+                    <input type="range" id="mpxRngF19" min="18500" max="19500" step="10" value="19000" />
+                  </div>
+                </div>
+
+                <div class="mpx-ctrl-group">
+                  <h4><span class="mpx-dot" style="background:var(--mpx-c-sub38)"></span>38 kHz Alt Taşıyıcı &amp; Genel</h4>
+                  <div class="mpx-field">
+                    <div class="mpx-field-head"><span>38 kHz Genlik</span><input type="number" id="mpxNumA38" min="0" max="1.5" step="0.05" value="1" /></div>
+                    <input type="range" id="mpxRngA38" min="0" max="1.5" step="0.05" value="1" />
+                  </div>
+                  <div class="mpx-field">
+                    <div class="mpx-field-head"><span>38 kHz Faz (°)</span><input type="number" id="mpxNumP38" min="-180" max="180" step="5" value="0" /></div>
+                    <input type="range" id="mpxRngP38" min="-180" max="180" step="5" value="0" />
+                  </div>
+                  <div class="mpx-field">
+                    <div class="mpx-field-head"><span>MPX Çıkış Kazancı</span><input type="number" id="mpxNumAMpx" min="0.1" max="2" step="0.05" value="1" /></div>
+                    <input type="range" id="mpxRngAMpx" min="0.1" max="2" step="0.05" value="1" />
+                  </div>
+                </div>
+              </div>
+              <p class="mpx-formula-note">
+                Formül (<code>02 MPX_Generator.xls</code>): <code>MPX = A_mpx × [ (L+R)/2 + ((L−R)/2) × S38 + S19 ]</code> • <code>Fs = 380 kHz</code>, <code>N = 380</code> örnek (1,00 ms).
+              </p>
+            </div>
+
+            <div class="mpx-kpi-grid">
+              <div class="mpx-kpi">
+                <div class="mpx-kpi-label">MPX Peak +</div>
+                <div class="mpx-kpi-val" id="mpxKpiPeakPos">+1,0196 V</div>
+                <div class="mpx-kpi-sub" id="mpxKpiPeakPosAt">Örnek #—</div>
+              </div>
+              <div class="mpx-kpi">
+                <div class="mpx-kpi-label">MPX Peak −</div>
+                <div class="mpx-kpi-val" id="mpxKpiPeakNeg">−1,0196 V</div>
+                <div class="mpx-kpi-sub" id="mpxKpiPeakNegAt">Örnek #—</div>
+              </div>
+              <div class="mpx-kpi">
+                <div class="mpx-kpi-label">Peak-to-Peak</div>
+                <div class="mpx-kpi-val" id="mpxKpiVpp">2,0392 Vpp</div>
+                <div class="mpx-kpi-sub">Tepe-tepe genlik</div>
+              </div>
+              <div class="mpx-kpi">
+                <div class="mpx-kpi-label">Örnek / Pencere</div>
+                <div class="mpx-kpi-val" id="mpxKpiWindow">380 / 1,00 ms</div>
+                <div class="mpx-kpi-sub" id="mpxKpiFsLabel">Fs = 380 kHz</div>
+              </div>
+              <div class="mpx-kpi">
+                <div class="mpx-kpi-label">Tepe Durumu</div>
+                <div id="mpxKpiStatus" class="mpx-status-pill mpx-status-ok">NORMAL</div>
+                <div class="mpx-kpi-sub" id="mpxKpiHeadroom">Referans: ±1,065 V</div>
+              </div>
+            </div>
+
+            <div class="mpx-card">
+              <div class="mpx-scope-bar">
+                <div class="mpx-traces" id="mpxTraceToggles">
+                  <label class="mpx-trace-chip"><input type="checkbox" data-trace="mpx" checked /><span class="mpx-dot" style="background:var(--mpx-c-mpx)"></span>MPX</label>
+                  <label class="mpx-trace-chip"><input type="checkbox" data-trace="mono" checked /><span class="mpx-dot" style="background:var(--mpx-c-mono)"></span>Mono (L+R)/2</label>
+                  <label class="mpx-trace-chip"><input type="checkbox" data-trace="side" /><span class="mpx-dot" style="background:var(--mpx-c-side)"></span>Side (L−R)/2</label>
+                  <label class="mpx-trace-chip"><input type="checkbox" data-trace="pilot" checked /><span class="mpx-dot" style="background:var(--mpx-c-pilot)"></span>19 kHz Pilot</label>
+                  <label class="mpx-trace-chip"><input type="checkbox" data-trace="sub38" /><span class="mpx-dot" style="background:var(--mpx-c-sub38)"></span>38 kHz</label>
+                  <label class="mpx-trace-chip"><input type="checkbox" data-trace="left" /><span class="mpx-dot" style="background:var(--mpx-c-left)"></span>Left</label>
+                  <label class="mpx-trace-chip"><input type="checkbox" data-trace="right" /><span class="mpx-dot" style="background:var(--mpx-c-right)"></span>Right</label>
+                </div>
+                <div class="mpx-zoom" id="mpxZoomGroup">
+                  <span>Yakınlaştır:</span>
+                  <button type="button" class="mpx-btn active" data-zoom="1">1 ms</button>
+                  <button type="button" class="mpx-btn" data-zoom="0.5">0,5 ms</button>
+                  <button type="button" class="mpx-btn" data-zoom="0.2">0,2 ms</button>
+                </div>
+              </div>
+              <div class="mpx-canvas-box">
+                <canvas id="mpxScopeCanvas"></canvas>
+              </div>
+              <div class="mpx-readout" id="mpxHoverReadout">
+                Grafik üzerinde gezinerek örnek bazında anlık gerilim değerlerini görebilirsiniz.
+              </div>
+            </div>
+
+            <div class="mpx-card">
+              <div class="mpx-card-head">
+                <h3>Örnek Tablosu (Excel Sayfa1 Karşılığı)</h3>
+                <button type="button" class="mpx-btn" id="mpxBtnToggleRows">Tüm 380 Satırı Göster</button>
+              </div>
+              <div class="mpx-table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Örnek (n)</th>
+                      <th>t (µs)</th>
+                      <th>Left</th>
+                      <th>Right</th>
+                      <th>19 kHz</th>
+                      <th>38 kHz</th>
+                      <th>Mono (L+R)/2</th>
+                      <th>Side (L−R)/2</th>
+                      <th>MPX (V)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="mpxDataTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
 
         </div>
 
@@ -8148,181 +8308,6 @@
 
       </section>
 
-    
-      <!-- 18. FM STEREO MPX DALGA ÜRETECİ -->
-      <section id="view-mpx" class="view">
-        <div class="mpx-card">
-          <div class="mpx-card-head">
-            <h3>Hızlı Test Senaryoları</h3>
-            <div class="mpx-actions">
-              <button type="button" class="mpx-btn" id="mpxBtnReset">Varsayılana Dön</button>
-              <button type="button" class="mpx-btn mpx-btn-primary" id="mpxBtnCsv">CSV İndir</button>
-            </div>
-          </div>
-          <div class="mpx-presets" id="mpxPresetBar">
-            <button type="button" class="mpx-btn mpx-preset active" data-preset="excel">Excel Varsayılan (L-Only)</button>
-            <button type="button" class="mpx-btn mpx-preset" data-preset="ronly">Sadece Sağ (R-Only)</button>
-            <button type="button" class="mpx-btn mpx-preset" data-preset="mono">Mono (L = R)</button>
-            <button type="button" class="mpx-btn mpx-preset" data-preset="antiphase">Anti-Faz (L = -R)</button>
-            <button type="button" class="mpx-btn mpx-preset" data-preset="pilot90">Pilot Faz Hatası (+90°)</button>
-            <button type="button" class="mpx-btn mpx-preset" data-preset="sub45">38 kHz Faz Kayması (+45°)</button>
-          </div>
-        </div>
-
-        <div class="mpx-card">
-          <div class="mpx-card-head">
-            <h3>Sinyal Parametreleri (Değerleri Buradan Değiştirin)</h3>
-          </div>
-          <div class="mpx-controls-grid">
-            <div class="mpx-ctrl-group">
-              <h4><span class="mpx-dot" style="background:var(--mpx-c-left)"></span>Left (Sol Kanal)</h4>
-              <div class="mpx-field">
-                <div class="mpx-field-head"><span>Frekans (Hz)</span><input type="number" id="mpxNumFL" min="100" max="15000" step="100" value="1000" /></div>
-                <input type="range" id="mpxRngFL" min="100" max="15000" step="100" value="1000" />
-              </div>
-              <div class="mpx-field">
-                <div class="mpx-field-head"><span>Genlik (V)</span><input type="number" id="mpxNumAL" min="0" max="1.5" step="0.05" value="1" /></div>
-                <input type="range" id="mpxRngAL" min="0" max="1.5" step="0.05" value="1" />
-              </div>
-              <div class="mpx-field">
-                <div class="mpx-field-head"><span>Faz (°)</span><input type="number" id="mpxNumPL" min="-180" max="180" step="5" value="0" /></div>
-                <input type="range" id="mpxRngPL" min="-180" max="180" step="5" value="0" />
-              </div>
-            </div>
-
-            <div class="mpx-ctrl-group">
-              <h4><span class="mpx-dot" style="background:var(--mpx-c-right)"></span>Right (Sağ Kanal)</h4>
-              <div class="mpx-field">
-                <div class="mpx-field-head"><span>Frekans (Hz)</span><input type="number" id="mpxNumFR" min="100" max="15000" step="100" value="1000" /></div>
-                <input type="range" id="mpxRngFR" min="100" max="15000" step="100" value="1000" />
-              </div>
-              <div class="mpx-field">
-                <div class="mpx-field-head"><span>Genlik (V)</span><input type="number" id="mpxNumAR" min="0" max="1.5" step="0.05" value="0" /></div>
-                <input type="range" id="mpxRngAR" min="0" max="1.5" step="0.05" value="0" />
-              </div>
-              <div class="mpx-field">
-                <div class="mpx-field-head"><span>Faz (°)</span><input type="number" id="mpxNumPR" min="-180" max="180" step="5" value="0" /></div>
-                <input type="range" id="mpxRngPR" min="-180" max="180" step="5" value="0" />
-              </div>
-            </div>
-
-            <div class="mpx-ctrl-group">
-              <h4><span class="mpx-dot" style="background:var(--mpx-c-pilot)"></span>19 kHz Pilot Tonu</h4>
-              <div class="mpx-field">
-                <div class="mpx-field-head"><span>Genlik (V)</span><input type="number" id="mpxNumA19" min="0" max="0.2" step="0.005" value="0.065" /></div>
-                <input type="range" id="mpxRngA19" min="0" max="0.2" step="0.005" value="0.065" />
-              </div>
-              <div class="mpx-field">
-                <div class="mpx-field-head"><span>Faz (°)</span><input type="number" id="mpxNumP19" min="-180" max="180" step="5" value="0" /></div>
-                <input type="range" id="mpxRngP19" min="-180" max="180" step="5" value="0" />
-              </div>
-              <div class="mpx-field">
-                <div class="mpx-field-head"><span>Frekans (Hz)</span><input type="number" id="mpxNumF19" min="18500" max="19500" step="10" value="19000" /></div>
-                <input type="range" id="mpxRngF19" min="18500" max="19500" step="10" value="19000" />
-              </div>
-            </div>
-
-            <div class="mpx-ctrl-group">
-              <h4><span class="mpx-dot" style="background:var(--mpx-c-sub38)"></span>38 kHz Alt Taşıyıcı &amp; Genel</h4>
-              <div class="mpx-field">
-                <div class="mpx-field-head"><span>38 kHz Genlik</span><input type="number" id="mpxNumA38" min="0" max="1.5" step="0.05" value="1" /></div>
-                <input type="range" id="mpxRngA38" min="0" max="1.5" step="0.05" value="1" />
-              </div>
-              <div class="mpx-field">
-                <div class="mpx-field-head"><span>38 kHz Faz (°)</span><input type="number" id="mpxNumP38" min="-180" max="180" step="5" value="0" /></div>
-                <input type="range" id="mpxRngP38" min="-180" max="180" step="5" value="0" />
-              </div>
-              <div class="mpx-field">
-                <div class="mpx-field-head"><span>MPX Çıkış Kazancı</span><input type="number" id="mpxNumAMpx" min="0.1" max="2" step="0.05" value="1" /></div>
-                <input type="range" id="mpxRngAMpx" min="0.1" max="2" step="0.05" value="1" />
-              </div>
-            </div>
-          </div>
-          <p class="mpx-formula-note">
-            Formül (<code>02 MPX_Generator.xls</code> ile birebir): <code>MPX = A_mpx × [ (L+R)/2 + ((L−R)/2) × S38 + S19 ]</code> • <code>Fs = 380 kHz</code>, <code>N = 380</code> örnek (1,00 ms).
-          </p>
-        </div>
-
-        <div class="mpx-kpi-grid">
-          <div class="mpx-kpi">
-            <div class="mpx-kpi-label">MPX Peak +</div>
-            <div class="mpx-kpi-val" id="mpxKpiPeakPos">+1,0196 V</div>
-            <div class="mpx-kpi-sub" id="mpxKpiPeakPosAt">Örnek #—</div>
-          </div>
-          <div class="mpx-kpi">
-            <div class="mpx-kpi-label">MPX Peak −</div>
-            <div class="mpx-kpi-val" id="mpxKpiPeakNeg">−1,0196 V</div>
-            <div class="mpx-kpi-sub" id="mpxKpiPeakNegAt">Örnek #—</div>
-          </div>
-          <div class="mpx-kpi">
-            <div class="mpx-kpi-label">Peak-to-Peak</div>
-            <div class="mpx-kpi-val" id="mpxKpiVpp">2,0392 Vpp</div>
-            <div class="mpx-kpi-sub">Tepe-tepe genlik</div>
-          </div>
-          <div class="mpx-kpi">
-            <div class="mpx-kpi-label">Örnek / Pencere</div>
-            <div class="mpx-kpi-val" id="mpxKpiWindow">380 / 1,00 ms</div>
-            <div class="mpx-kpi-sub" id="mpxKpiFsLabel">Fs = 380 kHz</div>
-          </div>
-          <div class="mpx-kpi">
-            <div class="mpx-kpi-label">Tepe Durumu</div>
-            <div id="mpxKpiStatus" class="mpx-status-pill mpx-status-ok">NORMAL</div>
-            <div class="mpx-kpi-sub" id="mpxKpiHeadroom">Referans: ±1,065 V</div>
-          </div>
-        </div>
-
-        <div class="mpx-card">
-          <div class="mpx-scope-bar">
-            <div class="mpx-traces" id="mpxTraceToggles">
-              <label class="mpx-trace-chip"><input type="checkbox" data-trace="mpx" checked /><span class="mpx-dot" style="background:var(--mpx-c-mpx)"></span>MPX</label>
-              <label class="mpx-trace-chip"><input type="checkbox" data-trace="mono" checked /><span class="mpx-dot" style="background:var(--mpx-c-mono)"></span>Mono (L+R)/2</label>
-              <label class="mpx-trace-chip"><input type="checkbox" data-trace="side" /><span class="mpx-dot" style="background:var(--mpx-c-side)"></span>Side (L−R)/2</label>
-              <label class="mpx-trace-chip"><input type="checkbox" data-trace="pilot" checked /><span class="mpx-dot" style="background:var(--mpx-c-pilot)"></span>19 kHz Pilot</label>
-              <label class="mpx-trace-chip"><input type="checkbox" data-trace="sub38" /><span class="mpx-dot" style="background:var(--mpx-c-sub38)"></span>38 kHz</label>
-              <label class="mpx-trace-chip"><input type="checkbox" data-trace="left" /><span class="mpx-dot" style="background:var(--mpx-c-left)"></span>Left</label>
-              <label class="mpx-trace-chip"><input type="checkbox" data-trace="right" /><span class="mpx-dot" style="background:var(--mpx-c-right)"></span>Right</label>
-            </div>
-            <div class="mpx-zoom" id="mpxZoomGroup">
-              <span>Yakınlaştır:</span>
-              <button type="button" class="mpx-btn active" data-zoom="1">1 ms</button>
-              <button type="button" class="mpx-btn" data-zoom="0.5">0,5 ms</button>
-              <button type="button" class="mpx-btn" data-zoom="0.2">0,2 ms</button>
-            </div>
-          </div>
-          <div class="mpx-canvas-box">
-            <canvas id="mpxScopeCanvas"></canvas>
-          </div>
-          <div class="mpx-readout" id="mpxHoverReadout">
-            Grafik üzerinde gezinerek örnek bazında anlık gerilim değerlerini görebilirsiniz.
-          </div>
-        </div>
-
-        <div class="mpx-card">
-          <div class="mpx-card-head">
-            <h3>Örnek Tablosu (Excel Sayfa1 Karşılığı)</h3>
-            <button type="button" class="mpx-btn" id="mpxBtnToggleRows">Tüm 380 Satırı Göster</button>
-          </div>
-          <div class="mpx-table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Örnek (n)</th>
-                  <th>t (µs)</th>
-                  <th>Left</th>
-                  <th>Right</th>
-                  <th>19 kHz</th>
-                  <th>38 kHz</th>
-                  <th>Mono (L+R)/2</th>
-                  <th>Side (L−R)/2</th>
-                  <th>MPX (V)</th>
-                </tr>
-              </thead>
-              <tbody id="mpxDataTbody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
     </main>
 
 
@@ -9379,7 +9364,7 @@
 
   <script>
   (function () {
-    var root = document.getElementById('view-mpx');
+    var root = document.getElementById('mpx-gen-wrap');
     if (!root) return;
 
     var FS = 380000;
@@ -9546,9 +9531,7 @@
         ctx.lineTo(padL + pw, y);
         ctx.stroke();
         ctx.globalAlpha = 1;
-        if (g % 2 === 0) {
-          ctx.fillText(val.toFixed(2).replace('.', ',') + 'V', padL - 6, y);
-        }
+        if (g % 2 === 0) ctx.fillText(val.toFixed(2).replace('.', ',') + 'V', padL - 6, y);
       }
 
       ctx.textAlign = 'center';
@@ -9752,10 +9735,9 @@
 
     window.addEventListener('resize', drawScope);
 
-    // Watch body.dark-mode toggle so canvas repaints with dark colors
     if (window.MutationObserver) {
       new MutationObserver(function () {
-        if (root.classList.contains('active')) drawScope();
+        if (document.getElementById('sub-dev').style.display !== 'none') drawScope();
       }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
     }
 
