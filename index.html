@@ -1878,7 +1878,7 @@
     }
 
   
-    /* ==================== RTÜK / BTK ENTEGRE ALT BAŞLIK (V16) ==================== */
+    /* ==================== RTÜK / BTK ENTEGRE ALT BAŞLIK ==================== */
     .im-main-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -3142,6 +3142,8 @@
 
         window.calcFreqChannel(); window.calcFmDeviation(); window.calcDeviceEfficiency();
 
+        if (typeof window.mpxUpdateAll === "function") window.mpxUpdateAll();
+
       } else if (pageId === "view-emr") window.calcEmr();
 
       else if (pageId === "view-im") window.calcIm();
@@ -3156,8 +3158,7 @@
 
       else if (pageId === "view-conv") window.refreshAllConverters();
 
-      else if (pageId === "view-rf" && typeof window.mpxUpdateAll === "function") window.mpxUpdateAll();
-      if (pageId === "view-rds") { if (window.renderRdsTab) window.renderRdsTab(); }
+      else if (pageId === "view-rds") { if (window.renderRdsTab) window.renderRdsTab(); }
 
       else if (pageId === "view-klima") { window.calcKlimaFromArea(); window.calcKlimaFromBtu(); }
 
@@ -6187,6 +6188,8 @@
 
       window.loadFieldState();
 
+      if (typeof window.mpxSyncFromDom === "function") window.mpxSyncFromDom();
+
       window.loadRdsChannels();
 
       window.renderRdsTab();
@@ -7116,7 +7119,7 @@
     </div>
   </header>
 
-  <main class="container">
+  <div class="container">
     <!-- 1. Canlı RTÜK İl/İlçe Seçimi -->
     <!-- Live RTÜK 81 İl / İlçe Card -->
       <div class="card" style="border: 1.5px solid #0284c7;">
@@ -7340,7 +7343,7 @@
       </div>
         </div>
       </details>
-  </main></div>
+  </div></div>
         </div>
       </section>
 
@@ -9622,6 +9625,26 @@
       updateAll();
     }
 
+    function syncStateFromInputs() {
+      for (var i = 0; i < pairs.length; i++) {
+        var k = pairs[i][0];
+        var numEl = document.getElementById(pairs[i][1]);
+        var rngEl = document.getElementById(pairs[i][2]);
+        if (!numEl) continue;
+        var v = parseFloat(numEl.value);
+        if (!isNaN(v)) {
+          state[k] = v;
+          if (rngEl) rngEl.value = v;
+        }
+      }
+      var f19El = document.getElementById('mpxNumF19');
+      if (f19El && !isNaN(parseFloat(f19El.value))) state.f38 = parseFloat(f19El.value) * 2;
+    }
+
+    window.mpxSyncFromDom = function () {
+      syncStateFromInputs();
+      updateAll();
+    };
     window.mpxUpdateAll = updateAll;
     window.mpxReset = resetAll;
 
@@ -9633,6 +9656,7 @@
           var v = parseFloat(val);
           if (isNaN(v)) return;
           state[k] = v;
+          if (k === 'f19') state.f38 = v * 2;
           numEl.value = v;
           rngEl.value = v;
           var pbtns = root.querySelectorAll('.mpx-preset');
