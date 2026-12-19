@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 
 <html lang="tr">
@@ -2622,7 +2620,7 @@
 
     window.PAGE_META = {
 
-      "view-home":  { title: "TRT Saha Paneli", sub: "Verici İşletmeleri • 17 Modül • V13" },
+      "view-home":  { title: "TRT Saha Paneli", sub: "Verici İşletmeleri • 17 Modül" },
 
       "view-rf":    { title: "Anten ve RF Kapsama", sub: "FSPL • Güç • Kablo • ERP • Kanal" },
 
@@ -3080,7 +3078,7 @@
 
         var data = {};
 
-        for (var i = 0; i < inputs.length; i++) { if (inputs[i].id) data[inputs[i].id] = inputs[i].value; }
+        for (var i = 0; i < inputs.length; i++) { if (inputs[i].id && inputs[i].type !== "checkbox" && inputs[i].type !== "radio" && inputs[i].type !== "file") data[inputs[i].id] = inputs[i].value; }
 
         window.localStorage.setItem("trtSahaPanelStateV1", JSON.stringify(data));
 
@@ -3108,7 +3106,7 @@
 
             var el = document.getElementById(key);
 
-            if (el && data[key] !== undefined) el.value = data[key];
+            if (el && el.type !== "checkbox" && el.type !== "radio" && el.type !== "file" && data[key] !== undefined) el.value = data[key];
 
           }
 
@@ -3158,7 +3156,8 @@
 
       else if (pageId === "view-conv") window.refreshAllConverters();
 
-      else if (pageId === "view-rds") { if (window.renderRdsTab) window.renderRdsTab(); }
+      else if (pageId === "view-rf" && typeof window.mpxUpdateAll === "function") window.mpxUpdateAll();
+      if (pageId === "view-rds") { if (window.renderRdsTab) window.renderRdsTab(); }
 
       else if (pageId === "view-klima") { window.calcKlimaFromArea(); window.calcKlimaFromBtu(); }
 
@@ -3201,6 +3200,7 @@
       }
 
       if (pageId === "view-rds" && window.resetRdsDefaults) window.resetRdsDefaults();
+      if (pageId === "view-rf" && typeof window.mpxReset === "function") window.mpxReset();
 
       if (pageId === "view-note") {
 
@@ -3232,7 +3232,7 @@
 
       for (var i = 0; i < els.length; i++) {
 
-        if (!els[i].readOnly) els[i].value = "";
+        if (!els[i].readOnly && els[i].type !== "range" && els[i].type !== "checkbox" && els[i].type !== "radio") els[i].value = "";
 
       }
 
@@ -8429,7 +8429,6 @@
       let nextId = 1;
       let stations = [];
       let allMatches = [];
-      let toastTimer = null;
 
       // DOM helpers
       const $ = (id) => document.getElementById(id);
@@ -8522,12 +8521,11 @@
       }
 
       function switchTab(tab) {
-        document.querySelectorAll(".tab-btn").forEach((b) => {
-          b.classList.toggle("active", b.dataset.tab === tab);
-        });
-        document.querySelectorAll(".view").forEach((v) => {
-          v.classList.toggle("active", v.id === "view-" + tab);
-        });
+        var targetId = tab === "hesaplama" ? "btk-calc-anchor" : "btk-list-anchor";
+        var targetEl = document.getElementById(targetId);
+        if (targetEl && typeof targetEl.scrollIntoView === "function") {
+          targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
         updateCounts();
       }
 
@@ -9277,7 +9275,7 @@
         btnRtukClearList.addEventListener("click", () => {
           stations = [];
           allMatches = [];
-          if (typeof renderSources === "function") renderSources();
+          if (typeof renderStations === "function") renderStations();
           if (typeof updateCounts === "function") updateCounts();
           if ($("pinpointCard")) $("pinpointCard").style.display = "none";
           if ($("pinpointBody")) $("pinpointBody").innerHTML = "";
@@ -9335,29 +9333,20 @@
         } else if (typeof allMatches !== "undefined" && allMatches.length) {
           lines.push("Toplam eşleşme: " + allMatches.length);
           allMatches.slice(0, 5).forEach((m, i) => {
-            lines.push((i + 1) + ". " + m.type + " -> " + m.result.toFixed(3) + " MHz | " + m.formula);
+            var grp = m.groupType === 1 ? "Tekli" : (m.groupType === 2 ? "İkili" : "Üçlü");
+            lines.push((i + 1) + ". [" + grp + "] " + m.calcFreq.toFixed(3) + " MHz | " + m.formula);
           });
         }
         if (noteDetail) noteDetail.value = lines.join("\n");
-        if (typeof window.openView === "function") {
-          window.openView("notes");
+        if (typeof window.buildFieldNote === "function") window.buildFieldNote();
+        if (typeof window.saveFieldState === "function") window.saveFieldState();
+        if (typeof window.showPage === "function") {
+          window.showPage("view-note");
         }
         showToast("BTK analizi Saha Notuna aktarıldı");
       };
 
-      // Update transfer button visibility whenever pinpoint/results render
-      const _origRenderResults = typeof renderResults === "function" ? renderResults : null;
-      if (_origRenderResults) {
-        renderResults = function () {
-          _origRenderResults.apply(this, arguments);
-          const wrap = $("btkTransferWrap");
-          if (wrap) {
-            const hasMatches = Array.isArray(allMatches) && allMatches.length > 0;
-            const hasPinpoint = $("pinpointBody") && $("pinpointBody").innerText.trim().length > 0;
-            wrap.style.display = (hasMatches || hasPinpoint) ? "block" : "none";
-          }
-        };
-      }
+
 
     })();
   </script>
@@ -9741,6 +9730,13 @@
       }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
     }
 
+    // Restore any saved numeric MPX values written by loadFieldState before first paint
+    for (var ri = 0; ri < pairs.length; ri++) {
+      var rk = pairs[ri][0];
+      var rNum = document.getElementById(pairs[ri][1]);
+      var rv = rNum ? parseFloat(rNum.value) : NaN;
+      if (isFinite(rv)) state[rk] = rv;
+    }
     syncInputs();
     updateAll();
   })();
