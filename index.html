@@ -1,6 +1,3 @@
-
-
-
 <!DOCTYPE html>
 
 <html lang="tr">
@@ -4036,6 +4033,132 @@ body.dark-mode #mf-root .snackbar { background: #F1F5F9; color: #0F172A; }
     #mf-root .container { padding: 0; max-width: 100%; }
     #mf-root main { padding: 0; }
     
+
+    /* ================= CANLI KONUM, HAVA DURUMU & IP BİLGİSİ ================= */
+    .weather-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      margin-right: 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(21, 62, 117, 0.22);
+      background: rgba(21, 62, 117, 0.08);
+      color: #0F172A;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: background 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+      max-width: 148px;
+      flex-shrink: 0;
+    }
+    .weather-pill:active {
+      transform: scale(0.96);
+      background: rgba(21, 62, 117, 0.16);
+    }
+    .weather-pill .wp-icon {
+      font-size: 13px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .weather-pill .wp-city {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 72px;
+      font-weight: 600;
+      color: #1E293B;
+    }
+    .weather-pill .wp-temp {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-weight: 700;
+      color: #153E75;
+      flex-shrink: 0;
+    }
+    .weather-pill.is-loading {
+      opacity: 0.72;
+    }
+    body.dark-mode .weather-pill {
+      background: rgba(15, 23, 42, 0.65);
+      border-color: rgba(148, 163, 184, 0.32);
+      color: #F8FAFC;
+    }
+    body.dark-mode .weather-pill:active {
+      background: rgba(30, 41, 59, 0.82);
+    }
+    body.dark-mode .weather-pill .wp-city {
+      color: #E2E8F0;
+    }
+    body.dark-mode .weather-pill .wp-temp {
+      color: #FFE08A;
+    }
+    @media (max-width: 390px) {
+      .weather-pill {
+        max-width: 116px;
+        padding: 4px 8px;
+        font-size: 10.5px;
+      }
+      .weather-pill .wp-city {
+        max-width: 52px;
+      }
+    }
+    .footer-ip-wrap {
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
+    }
+    .footer-ip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border, rgba(15, 23, 42, 0.14));
+      background: var(--surface, rgba(255, 255, 255, 0.65));
+      color: var(--text-sub, #475569);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .footer-ip-btn:active {
+      transform: scale(0.97);
+    }
+    .footer-ip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #94A3B8;
+      flex-shrink: 0;
+    }
+    .footer-ip-dot.is-online {
+      background: #10B981;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.22);
+    }
+    .footer-ip-dot.is-offline {
+      background: #EF4444;
+    }
+    body.dark-mode .footer-ip-btn {
+      background: rgba(30, 41, 59, 0.72);
+      border-color: rgba(148, 163, 184, 0.22);
+      color: #CBD5E1;
+    }
+
+  
+    /* 06.5 Multi-unit auto possibilities */
+    .chan-multi-box { margin-top: 10px; border: 1px solid var(--border, #cbd5e1); border-radius: 10px; padding: 10px 12px; background: var(--card-sub, rgba(148,163,184,0.08)); }
+    .chan-multi-title { font-size: 11px; font-weight: 700; opacity: 0.78; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.4px; }
+    .chan-multi-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 7px; cursor: pointer; font-size: 12.5px; border: 1px solid transparent; transition: background 0.15s, border-color 0.15s; }
+    .chan-multi-row + .chan-multi-row { margin-top: 4px; }
+    .chan-multi-row:hover { background: rgba(59,130,246,0.12); border-color: rgba(59,130,246,0.35); }
+    .chan-multi-row.active { background: rgba(16,185,129,0.14); border-color: rgba(16,185,129,0.45); font-weight: 600; }
+    .chan-multi-unit { font-weight: 700; min-width: 78px; white-space: nowrap; }
+    .chan-multi-desc { text-align: right; opacity: 0.9; font-size: 12px; }
 </style>
 
   <script>
@@ -5667,6 +5790,7 @@ body.dark-mode #mf-root .snackbar { background: #F1F5F9; color: #0F172A; }
         ["chanAmVal","chanFmVal","chanVhfVal","chanDabVal","chanUhfVal","chanDvbtVal"].forEach(function(id){ document.getElementById(id).textContent = "-"; });
 
         document.getElementById("chanOut").textContent = "-";
+        var _mb = document.getElementById("chanMultiUnitBox"); if (_mb) _mb.style.display = "none";
 
         window.lastChannelFreqMhz = NaN; window.lastChannelSummaryLine = "";
 
@@ -5689,6 +5813,24 @@ body.dark-mode #mf-root .snackbar { background: #F1F5F9; color: #0F172A; }
         fMhz = window.DAB_BLOCK_FREQS[rawUpper];
 
         note = "DAB+ Blok " + rawUpper + " → " + window.fmt(fMhz, 3) + " MHz • DAB+ Bandı";
+
+      } else if (/^(?:KANAL|CH|K)(\d{1,2})$/.test(rawUpper)) {
+
+        var chTxtNum = parseInt(rawUpper.replace(/^(?:KANAL|CH|K)/, ""), 10);
+
+        if (chTxtNum >= 5 && chTxtNum <= 12) {
+
+          fMhz = 174 + (chTxtNum - 5) * 7 + 3.5;
+
+          note = "TV-VHF Kanal " + chTxtNum + " (K" + chTxtNum + ") → " + window.fmt(fMhz, 2) + " MHz • TV-VHF Bandı";
+
+        } else if (chTxtNum >= 21 && chTxtNum <= 69) {
+
+          fMhz = 470 + (chTxtNum - 21) * 8 + 4.0;
+
+          note = "TV-UHF Kanal " + chTxtNum + " (K" + chTxtNum + ") → " + window.fmt(fMhz, 2) + " MHz • TV-UHF Bandı";
+
+        }
 
       } else if ((unit === "ch_auto" || (unit === "auto" && !isNaN(numClean) && numClean >= 5 && numClean <= 69 && rawUpper.indexOf(",") === -1 && rawUpper.indexOf(".") === -1))) {
 
@@ -5716,7 +5858,11 @@ body.dark-mode #mf-root .snackbar { background: #F1F5F9; color: #0F172A; }
 
       } else {
 
-        fMhz = window.parseSmartFreqMhz("chanFreqMhz", "chanFreqUnit");
+        if (unit === "auto" && !isNaN(numClean) && numClean >= 470 && numClean < 526.5 && !/[a-zA-Z]/.test(rawUpper)) {
+          fMhz = numClean;
+        } else {
+          fMhz = window.parseSmartFreqMhz("chanFreqMhz", "chanFreqUnit");
+        }
 
       }
 
@@ -5731,6 +5877,7 @@ body.dark-mode #mf-root .snackbar { background: #F1F5F9; color: #0F172A; }
         ["chanAmVal","chanFmVal","chanVhfVal","chanDabVal","chanUhfVal","chanDvbtVal"].forEach(function(id){ document.getElementById(id).textContent = "-"; });
 
         document.getElementById("chanOut").textContent = "-";
+        var _mb = document.getElementById("chanMultiUnitBox"); if (_mb) _mb.style.display = "none";
 
         window.lastChannelFreqMhz = NaN; window.lastChannelSummaryLine = "";
 
@@ -5780,7 +5927,18 @@ body.dark-mode #mf-root .snackbar { background: #F1F5F9; color: #0F172A; }
 
         var bandDesc = window.describeAnyFreq(fMhz).label;
 
-        note = window.fmt(fMhz, 2) + " MHz → " + (mList.length ? mList.join(" • ") : bandDesc);
+        var fDisp;
+        if (fMhz >= 1000) {
+          fDisp = window.fmt(fMhz / 1000, (fMhz % 1000 === 0) ? 0 : 3) + " GHz";
+        } else if (fKhz >= 1 && fKhz < 3000) {
+          fDisp = window.fmt(fKhz, (Math.abs(fKhz - Math.round(fKhz)) < 1e-6) ? 0 : 1) + " kHz";
+        } else if (fKhz < 1) {
+          fDisp = window.fmt(fKhz * 1000, 0) + " Hz";
+        } else {
+          fDisp = window.fmt(fMhz, 2) + " MHz";
+        }
+
+        note = fDisp + " → " + (mList.length ? mList.join(" • ") : bandDesc);
 
       }
 
@@ -5802,8 +5960,78 @@ body.dark-mode #mf-root .snackbar { background: #F1F5F9; color: #0F172A; }
 
       document.getElementById("chanDvbtBox").className = dvbtHit?"info-box teal":"info-box"; document.getElementById("chanDvbtVal").textContent = dvbtSt;
 
-      document.getElementById("chanOut").textContent = "• " + note + " | " + window.fmt(fKhz,1) + " kHz";
+      document.getElementById("chanOut").textContent = "• " + note + " | " + (fKhz < 3000 ? (window.fmt(fMhz, 3) + " MHz") : (window.fmt(fKhz, 1) + " kHz"));
+      window.renderChanMultiUnits(raw, rawUpper, unit, numClean, fMhz);
 
+    };
+
+    window.describeMultiUnitFreq = function (n, u) {
+      var mhz = (u === "hz") ? (n / 1e6) : (u === "khz") ? (n / 1e3) : (u === "ghz") ? (n * 1e3) : n;
+      var khz = mhz * 1000;
+      if (u === "hz") {
+        if (n < 20) return "Ses Altı (İnfrason) • " + window.fmt(khz, 3) + " kHz";
+        if (n <= 20000) return "Ses / AF Bandı • " + window.fmt(khz, 3) + " kHz";
+        return window.describeAnyFreq(mhz).label + " • " + window.fmt(khz, 2) + " kHz";
+      }
+      if (u === "khz") {
+        if (n >= 148.5 && n <= 283.5) return "Uzun Dalga (LW)";
+        if (n >= 526.5 && n <= 1606.5) {
+          var mc = Math.round((n - 531) / 9) + 1;
+          return "Orta Dalga (MW K" + mc + ")";
+        }
+        if (n >= 2300 && n <= 26100) return "Kısa Dalga (SW/HF) • " + window.fmt(mhz, 3) + " MHz";
+        return window.describeAnyFreq(mhz).label + " • " + window.fmt(mhz, 3) + " MHz (MW dışı)";
+      }
+      if (u === "ghz") {
+        if (mhz >= 2400 && mhz <= 2500) return "ISM / Wi-Fi 2,4 GHz • " + window.fmt(mhz, 0) + " MHz";
+        if (mhz >= 5150 && mhz <= 5850) return "Wi-Fi 5 GHz • " + window.fmt(mhz, 0) + " MHz";
+        if (mhz >= 10700 && mhz <= 12750) return "Uydu Ku Bandı • " + window.fmt(mhz, 0) + " MHz";
+        if (n > 300) return "Sub-THz / Terahertz • " + window.fmt(mhz, 0) + " MHz";
+        if (n >= 30) return "Milimetre Dalga (EHF) • " + window.fmt(mhz, 0) + " MHz";
+        return "Mikrodalga (SHF) • " + window.fmt(mhz, 0) + " MHz";
+      }
+      var desc = window.describeAnyFreq(mhz);
+      var tag = desc.ch ? (desc.label + " (" + desc.ch + ")") : desc.label;
+      if (mhz >= 470 && mhz <= 862) {
+        var uc = Math.min(69, Math.floor((mhz - 470) / 8) + 21);
+        tag += " • DVB-T2 K" + uc;
+      } else if (mhz >= 174 && mhz <= 230) {
+        var vc = Math.min(12, Math.floor((mhz - 174) / 7) + 5);
+        tag += " • DAB+/DVB-T2 K" + vc;
+      }
+      return tag;
+    };
+    window.selectChanUnit = function (u) {
+      var sel = document.getElementById("chanFreqUnit");
+      if (!sel) return;
+      sel.value = u;
+      window.calcFreqChannel();
+    };
+    window.renderChanMultiUnits = function (raw, rawUpper, unit, numClean, activeMhz) {
+      var box = document.getElementById("chanMultiUnitBox");
+      var list = document.getElementById("chanMultiUnitList");
+      if (!box || !list) return;
+      var hasSuffix = /(GHZ|MHZ|KHZ|HZ)$/.test(rawUpper);
+      var isChanPrefix = /^(?:KANAL|CH|K)\d{1,2}$/.test(rawUpper) || /^([5-9]|1[0-3])[A-F]$/.test(rawUpper);
+      var isBareNum = (unit === "auto" && !hasSuffix && !isChanPrefix && isFinite(numClean) && numClean > 0);
+      if (!isBareNum) { box.style.display = "none"; return; }
+      var units = [
+        { k: "hz", label: window.fmt(numClean, numClean % 1 === 0 ? 0 : 2) + " Hz", mhz: numClean / 1e6 },
+        { k: "khz", label: window.fmt(numClean, numClean % 1 === 0 ? 0 : 2) + " kHz", mhz: numClean / 1e3 },
+        { k: "mhz", label: window.fmt(numClean, numClean % 1 === 0 ? 0 : 2) + " MHz", mhz: numClean },
+        { k: "ghz", label: window.fmt(numClean, numClean % 1 === 0 ? 0 : 2) + " GHz", mhz: numClean * 1e3 }
+      ];
+      var htmlStr = "";
+      for (var i = 0; i < units.length; i++) {
+        var u = units[i];
+        var isAct = isFinite(activeMhz) && Math.abs(u.mhz - activeMhz) < 1e-6;
+        htmlStr += '<div class="chan-multi-row' + (isAct ? ' active' : '') + '" onclick="window.selectChanUnit(\'' + u.k + '\')">'
+          + '<span class="chan-multi-unit">' + u.label + '</span>'
+          + '<span class="chan-multi-desc">' + window.describeMultiUnitFreq(numClean, u.k) + '</span>'
+          + '</div>';
+      }
+      list.innerHTML = htmlStr;
+      box.style.display = "block";
     };
 
     window.transferChannelToNote = function () {
@@ -7708,6 +7936,12 @@ body.dark-mode #mf-root .snackbar { background: #F1F5F9; color: #0F172A; }
 
       <div class="topbar-actions">
 
+        <button type="button" id="topWeatherPill" class="weather-pill is-loading" title="Konum ve anlık hava durumu (yenilemek için dokunun)" aria-label="Konum ve Hava Durumu" onclick="window.refreshFieldTelemetry(true)">
+          <span id="wpIcon" class="wp-icon" aria-hidden="true">📍</span>
+          <span id="wpCity" class="wp-city">Konum</span>
+          <span id="wpTemp" class="wp-temp">--°C</span>
+        </button>
+
         <button type="button" id="topResetBtn" class="icon-btn" style="display:none;" title="Varsayılana Sıfırla" aria-label="Sıfırla" onclick="window.resetCurrentPage()">
 
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>
@@ -7891,6 +8125,13 @@ body.dark-mode #mf-root .snackbar { background: #F1F5F9; color: #0F172A; }
           <!-- MANUEL GÜNCELLEME BUTONU (SİLMEYİN) -->
           <div style="margin-top:10px;">
             <button type="button" id="btnManualUpdate" class="update-btn" onclick="window.forceAppUpdate(this)">&#8635; Sürümü Güncelle</button>
+          </div>
+          <!-- CANLI IP ADRESİ -->
+          <div class="footer-ip-wrap">
+            <button type="button" id="footerIpBtn" class="footer-ip-btn" title="IP adresini kopyalamak için dokunun" aria-label="IP Adresi" onclick="window.copyCurrentIp()">
+              <span id="footerIpDot" class="footer-ip-dot" aria-hidden="true"></span>
+              <span id="footerIpText">IP: Yükleniyor...</span>
+            </button>
           </div>
 
         </div>
@@ -8105,7 +8346,7 @@ body.dark-mode #mf-root .snackbar { background: #F1F5F9; color: #0F172A; }
 
               <div><label for="chanFreqMhz">Frekans / Kanal</label><input id="chanFreqMhz" type="text" value="103,9" oninput="window.calcFreqChannel()" /></div>
 
-              <div><label for="chanFreqUnit">Birim</label><select id="chanFreqUnit" onchange="window.calcFreqChannel()"><option value="auto" selected>Otomatik Algıla</option><option value="ch_auto">Kanal No (VHF/UHF)</option><option value="dab">DAB+ Blok (5A–13F)</option><option value="fm_ch">FM Kanal (1–206)</option><option value="mhz">MHz</option><option value="khz">kHz</option><option value="ghz">GHz</option></select></div>
+              <div><label for="chanFreqUnit">Birim</label><select id="chanFreqUnit" onchange="window.calcFreqChannel()"><option value="auto" selected>Otomatik Algıla</option><option value="ch_auto">Kanal No (VHF/UHF)</option><option value="dab">DAB+ Blok (5A–13F)</option><option value="fm_ch">FM Kanal (1–206)</option><option value="mhz">MHz</option><option value="khz">kHz</option><option value="hz">Hz</option><option value="ghz">GHz</option></select></div>
 
             </div>
 
@@ -8128,6 +8369,7 @@ body.dark-mode #mf-root .snackbar { background: #F1F5F9; color: #0F172A; }
             </div>
 
             <div class="result" id="chanOut">-</div>
+            <div class="chan-multi-box" id="chanMultiUnitBox" style="display:none;"><div class="chan-multi-title">Otomatik Algılama — Tüm Birim Karşılıkları (seçmek için dokunun)</div><div id="chanMultiUnitList"></div></div>
 
             <button type="button" class="transfer-btn" onclick="window.transferChannelToNote()">Kanal Bilgisini Saha Notuna Aktar</button>
 
@@ -14442,6 +14684,246 @@ body.dark-mode #mf-root .snackbar { background: #F1F5F9; color: #0F172A; }
     })();
   
   </script>
+
+  <script>
+    /* ================= CANLI KONUM, HAVA DURUMU & IP SERVİSİ ================= */
+    (function () {
+      var CACHE_KEY = "trt_saha_telemetry_v1";
+      var lastIp = "";
+      var inFlight = false;
+
+      function wmoToIcon(code) {
+        if (code === 0) return "☀️";
+        if (code === 1 || code === 2) return "⛅";
+        if (code === 3) return "☁️";
+        if (code === 45 || code === 48) return "🌫️";
+        if (code >= 51 && code <= 67) return "🌧️";
+        if (code >= 71 && code <= 77) return "❄️";
+        if (code >= 80 && code <= 82) return "🌦️";
+        if (code === 85 || code === 86) return "🌨️";
+        if (code >= 95 && code <= 99) return "⛈️";
+        return "🌡️";
+      }
+
+      function fetchWithTimeout(url, ms) {
+        if (typeof fetch !== "function") return Promise.reject(new Error("fetch yok"));
+        var ctrl = (typeof AbortController === "function") ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, ms || 8000) : null;
+        return fetch(url, ctrl ? { signal: ctrl.signal, cache: "no-store" } : { cache: "no-store" })
+          .then(function (res) {
+            if (timer) clearTimeout(timer);
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          })
+          .catch(function (err) {
+            if (timer) clearTimeout(timer);
+            throw err;
+          });
+      }
+
+      function toast(msg) {
+        if (typeof window.showToast === "function") window.showToast(msg);
+      }
+
+      function renderWeather(city, temp, icon, isCached) {
+        var pill = document.getElementById("topWeatherPill");
+        var iconEl = document.getElementById("wpIcon");
+        var cityEl = document.getElementById("wpCity");
+        var tempEl = document.getElementById("wpTemp");
+        if (!pill || !iconEl || !cityEl || !tempEl) return;
+        pill.classList.remove("is-loading");
+        iconEl.textContent = icon || "📍";
+        cityEl.textContent = city || "Konum";
+        tempEl.textContent = (typeof temp === "number" && isFinite(temp)) ? (Math.round(temp) + "°C") : "--°C";
+        var statusNote = isCached ? " (önbellek)" : "";
+        pill.title = (city || "Konum") + " • " + tempEl.textContent + statusNote + " — Yenilemek için dokunun";
+      }
+
+      function renderIp(ip, city, state) {
+        var textEl = document.getElementById("footerIpText");
+        var dotEl = document.getElementById("footerIpDot");
+        var btnEl = document.getElementById("footerIpBtn");
+        if (!textEl || !dotEl) return;
+        dotEl.classList.remove("is-online", "is-offline");
+        if (ip) {
+          lastIp = ip;
+          if (state === "online") dotEl.classList.add("is-online");
+          else if (state === "cached") dotEl.classList.add("is-offline");
+          textEl.textContent = "IP: " + ip + (state === "cached" ? " (son)" : "");
+          if (btnEl) btnEl.title = (city ? city + " • " : "") + "Kopyalamak için dokunun";
+        } else {
+          lastIp = "";
+          dotEl.classList.add("is-offline");
+          textEl.textContent = "IP: Çevrimdışı";
+          if (btnEl) btnEl.title = "Bağlantı yok • Tekrar denemek için dokunun";
+        }
+      }
+
+      function loadCache() {
+        try {
+          var raw = localStorage.getItem(CACHE_KEY);
+          if (!raw) return null;
+          return JSON.parse(raw);
+        } catch (e) { return null; }
+      }
+
+      function saveCache(obj) {
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify(obj)); } catch (e) {}
+      }
+
+      function applyPageVisibility(pageId) {
+        var pill = document.getElementById("topWeatherPill");
+        if (!pill) return;
+        // Ana sayfada her zaman görünür; dar ekranlarda alt modüllerde geri/sıfırla ikonlarıyla çakışmasın
+        var narrow = (typeof window.innerWidth === "number") && window.innerWidth < 520;
+        if (!pageId || pageId === "view-home" || !narrow) {
+          pill.style.display = "inline-flex";
+        } else {
+          pill.style.display = "none";
+        }
+      }
+
+      window.copyCurrentIp = function () {
+        if (!lastIp) {
+          window.refreshFieldTelemetry(true);
+          return;
+        }
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            navigator.clipboard.writeText(lastIp).then(function () {
+              toast("IP adresi kopyalandı: " + lastIp);
+            }).catch(function () {
+              toast("IP: " + lastIp);
+            });
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = lastIp;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); } catch (e) {}
+            document.body.removeChild(ta);
+            toast("IP adresi kopyalandı: " + lastIp);
+          }
+        } catch (e) {
+          toast("IP: " + lastIp);
+        }
+      };
+
+      window.refreshFieldTelemetry = function (manual) {
+        if (inFlight) return;
+        inFlight = true;
+        var pill = document.getElementById("topWeatherPill");
+        if (pill && manual) pill.classList.add("is-loading");
+
+        var cached = loadCache();
+        var ipFromIpify = "";
+
+        var geoPromise = fetchWithTimeout("https://ipwho.is/", 8000)
+          .then(function (d) {
+            if (!d || d.success === false) throw new Error("ipwho fail");
+            return {
+              ip: d.ip || "",
+              city: d.city || d.region || d.country || "Konum",
+              lat: Number(d.latitude),
+              lon: Number(d.longitude)
+            };
+          });
+
+        var ipOnlyPromise = fetchWithTimeout("https://api.ipify.org?format=json", 6000)
+          .then(function (d) {
+            ipFromIpify = (d && d.ip) ? String(d.ip) : "";
+            return ipFromIpify;
+          })
+          .catch(function () { return ""; });
+
+        Promise.all([
+          geoPromise.catch(function () { return null; }),
+          ipOnlyPromise
+        ]).then(function (results) {
+          var geo = results[0];
+          var ipifyIp = results[1];
+          var resolvedIp = ipifyIp || (geo && geo.ip) || "";
+
+          if (resolvedIp) {
+            renderIp(resolvedIp, geo ? geo.city : "", "online");
+          } else if (cached && cached.ip) {
+            renderIp(cached.ip, cached.city || "", "cached");
+          } else {
+            renderIp("", "", "offline");
+          }
+
+          if (geo && isFinite(geo.lat) && isFinite(geo.lon)) {
+            var wUrl = "https://api.open-meteo.com/v1/forecast?latitude=" +
+              encodeURIComponent(geo.lat) + "&longitude=" + encodeURIComponent(geo.lon) +
+              "&current=temperature_2m,weather_code&timezone=auto";
+            return fetchWithTimeout(wUrl, 8000).then(function (w) {
+              var cur = (w && w.current) ? w.current : null;
+              var temp = cur ? Number(cur.temperature_2m) : NaN;
+              var code = cur ? Number(cur.weather_code) : -1;
+              var icon = wmoToIcon(code);
+              renderWeather(geo.city, temp, icon, false);
+              saveCache({
+                ip: resolvedIp || (cached && cached.ip) || "",
+                city: geo.city,
+                temp: isFinite(temp) ? temp : null,
+                icon: icon,
+                ts: Date.now()
+              });
+              if (manual) toast("Konum, hava durumu ve IP güncellendi");
+            }).catch(function () {
+              if (cached && typeof cached.temp === "number") {
+                renderWeather(geo.city || cached.city, cached.temp, cached.icon || "🌡️", true);
+              } else {
+                renderWeather(geo.city, NaN, "📍", false);
+              }
+              if (manual) toast("Hava durumu alınamadı, konum yenilendi");
+            });
+          } else {
+            if (cached && cached.city) {
+              renderWeather(cached.city, cached.temp, cached.icon || "📍", true);
+            } else {
+              renderWeather("Konum", NaN, "📍", false);
+            }
+            if (manual) toast("Bağlantı yok • Önbellek gösteriliyor");
+          }
+        }).finally(function () {
+          inFlight = false;
+          if (pill) pill.classList.remove("is-loading");
+        });
+      };
+
+      // showPage kancası: dar ekranlarda alt modül başlığıyla çakışmayı önle
+      if (typeof window.showPage === "function") {
+        var origShowPage = window.showPage;
+        window.showPage = function (pageId) {
+          var res = origShowPage.apply(this, arguments);
+          applyPageVisibility(pageId);
+          return res;
+        };
+      }
+
+      window.addEventListener("resize", function () {
+        var active = document.querySelector(".page-view.active");
+        applyPageVisibility(active ? active.id : "view-home");
+      });
+
+      // Önce önbelleği anında göster, ardından canlı veriyi çek
+      var initialCache = loadCache();
+      if (initialCache) {
+        if (initialCache.city) {
+          renderWeather(initialCache.city, initialCache.temp, initialCache.icon || "📍", true);
+        }
+        if (initialCache.ip) {
+          renderIp(initialCache.ip, initialCache.city || "", "cached");
+        }
+      }
+      applyPageVisibility("view-home");
+      setTimeout(function () { window.refreshFieldTelemetry(false); }, 300);
+    })();
+  </script>
+
 </body>
 
 </html>
