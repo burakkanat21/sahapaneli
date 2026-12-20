@@ -4731,6 +4731,7 @@ body.dark-mode #mf-root .snackbar { background: #F1F5F9; color: #0F172A; }
 
     window.showPage = function (pageId, skipPersist, skipHistory) {
 
+      window._prevPageId = window.currentPageId;
       window.currentPageId = pageId;
 
       if (!skipHistory && window.history && typeof window.history.pushState === "function") {
@@ -4755,7 +4756,7 @@ body.dark-mode #mf-root .snackbar { background: #F1F5F9; color: #0F172A; }
 
       }
 
-      if (window.currentPageId === "view-tone" && pageId !== "view-tone" && typeof window.tgStopAll === "function") { window.tgStopAll(); }
+      if (window._prevPageId === "view-tone" && pageId !== "view-tone" && typeof window.tgStopAll === "function") { window.tgStopAll(); }
       var ids = ["view-home", "view-rf", "view-tone", "view-mpx", "view-emr", "view-im", "view-komp", "view-elek", "view-sont", "view-conv", "view-gen", "view-rds", "view-klima", "view-note"];
 
       for (var i = 0; i < ids.length; i++) {
@@ -13184,7 +13185,7 @@ body.dark-mode #mf-root .snackbar { background: #F1F5F9; color: #0F172A; }
       }
 
       // Event wiring
-      el('themeToggleBtn').addEventListener('click', () => {
+      if (el('themeToggleBtn')) el('themeToggleBtn').addEventListener('click', () => {
         document.body.classList.toggle('dark-mode');
         const dark = document.body.classList.contains('dark-mode');
         el('themeToggleBtn').textContent = dark ? '☀️' : '🌙';
