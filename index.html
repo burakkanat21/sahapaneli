@@ -13553,7 +13553,9 @@ body.dark-mode #mf-root .snackbar { background: #F1F5F9; color: #0F172A; }
         return (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(d).replace(".", ",");
       }
       function cssVar(name) {
-        return getComputedStyle(document.body).getPropertyValue(name).trim() ||
+        var mfRootEl = document.getElementById("mf-root");
+        return (mfRootEl && getComputedStyle(mfRootEl).getPropertyValue(name).trim()) ||
+               getComputedStyle(document.body).getPropertyValue(name).trim() ||
                getComputedStyle(document.documentElement).getPropertyValue(name).trim();
       }
 
@@ -13985,7 +13987,7 @@ body.dark-mode #mf-root .snackbar { background: #F1F5F9; color: #0F172A; }
         [0, 10, 19, 30, 38, 45, 57, 65, 76].forEach(function (tk) {
           var xx = toX(tk);
           fftCtx.beginPath();
-          fftCtx.strokeStyle = (tk === 19 || tk === 38 || tk === 57) ? cssVar("--c-pilot") : gridColor;
+          fftCtx.strokeStyle = (tk === 19 || tk === 38 || tk === 57) ? (cssVar("--c-pilot") || "#d97706") : gridColor;
           fftCtx.globalAlpha = (tk === 19 || tk === 38 || tk === 57) ? 0.4 : 0.55;
           fftCtx.moveTo(xx, padT);
           fftCtx.lineTo(xx, padT + ph);
@@ -14413,6 +14415,16 @@ body.dark-mode #mf-root .snackbar { background: #F1F5F9; color: #0F172A; }
         if (state.activeTab === "scope") drawScope();
         else drawFft();
       });
+
+      if (window.MutationObserver) {
+        new MutationObserver(function () {
+          var v = document.getElementById("view-mpx");
+          if (v && v.classList.contains("active")) {
+            if (state.activeTab === "scope") drawScope();
+            else drawFft();
+          }
+        }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+      }
 
       // Init
       /* Host panel manages dark/light theme */
